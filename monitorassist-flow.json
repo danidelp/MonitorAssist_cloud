@@ -1,0 +1,94 @@
+[
+    {
+        "id": "mqtt_in_node",
+        "type": "mqtt in",
+        "name": "Recibir de Gateway",
+        "topic": "msh/+/2/c/#",
+        "qos": "2",
+        "datatype": "buffer",
+        "broker": "localstack_mqtt",
+        "x": 150,
+        "y": 100,
+        "wires": [
+            [
+                "proto_envelope"
+            ]
+        ]
+    },
+    {
+        "id": "proto_envelope",
+        "type": "decode",
+        "name": "Decode ServiceEnvelope",
+        "protofile": "proto_mqtt",
+        "protoType": "meshtastic.ServiceEnvelope",
+        "x": 370,
+        "y": 100,
+        "wires": [
+            [
+                "extract_payload"
+            ]
+        ]
+    },
+    {
+        "id": "extract_payload",
+        "type": "function",
+        "name": "Extraer Payload Binario",
+        "func": "// El gateway reenvía el paquete por el topic /c/ (clear)\n// Extraemos el payload binario de tu PRIVATE_APP\nif (msg.payload && msg.payload.packet && msg.payload.packet.decoded && msg.payload.packet.decoded.payload) {\n    // Pasamos el buffer binario al siguiente nodo Protobuf\n    msg.payload = msg.payload.packet.decoded.payload;\n    return msg;\n}\nreturn null; // Si no tiene payload, ignoramos",
+        "outputs": 1,
+        "x": 610,
+        "y": 100,
+        "wires": [
+            [
+                "proto_telemetry"
+            ]
+        ]
+    },
+    {
+        "id": "proto_telemetry",
+        "type": "decode",
+        "name": "Decode MonitorAssistTelemetry",
+        "protofile": "proto_monitor",
+        "protoType": "meshtastic.MonitorAssistTelemetry",
+        "x": 870,
+        "y": 100,
+        "wires": [
+            [
+                "debug_output"
+            ]
+        ]
+    },
+    {
+        "id": "debug_output",
+        "type": "debug",
+        "name": "JSON Final (¡Éxito!)",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 1130,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "localstack_mqtt",
+        "type": "mqtt-broker",
+        "name": "LocalStack MQTT",
+        "broker": "monitorassist-bbdd-mqtt",
+        "port": "4566",
+        "clientid": "nodered-client",
+        "autoConnect": true,
+        "keepalive": "60"
+    },
+    {
+        "id": "proto_mqtt",
+        "type": "protobuf-file",
+        "protopath": "/data/protos/mqtt.proto"
+    },
+    {
+        "id": "proto_monitor",
+        "type": "protobuf-file",
+        "protopath": "/data/protos/monitor_assist.proto"
+    }
+]

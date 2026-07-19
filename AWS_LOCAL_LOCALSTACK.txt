@@ -1,0 +1,78 @@
+AWS con LocalStack para pruebas en local
+Tengo una licencia de LocalStack para studiantes con el plan GitHub Students Developer Pack
+
+Instalacion de localstack CLI: pip install localstack
+License Token: ls-LiheWace-TORI-8753-qare-4230QeMo0e28
+
+Dependencia directa de docker, hay que instalarlo
+
+El fichero docker-compose.yml se encuentra en la carpeta cloud/docker-compose.yml
+El script de configuración y arranque de los servicios de AWS con localstack se encuentra en init-aws.sh
+
+* Arrancar los contenedores con docker-compose up -d 
+* Parar los contenedores pero guardar su estado de ejecución: docker-compose stop
+* Parar los contenedores y destruirlos para regenerarlos mas tarde: docker-compose down
+PS D:\TFM\MonitorAssist_Meshtastic_TFM\cloud> docker-compose down
+[+] down 4/4
+ ✔ Container monitorassist-grafana   Removed  0.9s
+ ✔ Container monitorassist-nodered   Removed  0.7s
+ ✔ Container monitorassist-bbdd-mqtt Removed  17.1s
+ ✔ Network cloud_default             Removed  0.4s
+PS D:\TFM\MonitorAssist_Meshtastic_TFM\cloud>
+
+
+
+PS D:\TFM\MonitorAssist_Meshtastic_TFM\cloud> docker-compose up -d
+[+] up 53/53
+ ✔ Image nodered/node-red:latest          Pulled   87.6s
+ ✔ Image localstack/localstack-pro:latest Pulled   99.1s
+ ✔ Image grafana/grafana:latest           Pulled   96.5s
+ ✔ Network cloud_default                  Created  0.1s
+ ✔ Volume cloud_grafana-data              Created   0.0s
+ ✔ Volume cloud_node-red-data             Created   0.0s
+ ✔ Container monitorassist-grafana        Started  27.1s
+ ✔ Container monitorassist-bbdd-mqtt      Started  42.1s
+ ✔ Container monitorassist-nodered        Started  17.0s
+
+En Docker Desktop deben aparecer los 3 contenedores en ejecucion
+Para comprobar que la BBDD se creó correctamente utilizar el comando: 
+
+docker exec monitorassist-bbdd-mqtt awslocal dynamodb list-tables --region us-east-1
+
+PS D:\TFM\MonitorAssist_Meshtastic_TFM\cloud> docker exec monitorassist-bbdd-mqtt awslocal dynamodb list-tables --region us-east-1
+{
+    "TableNames": [
+        "MonitorAssist_Config",
+        "MonitorAssist_Messages"
+    ]
+}
+
+Comprobar que el contenedor que ejecuta Node-RED y Grafana están levantados:
+Node-RED: http://localhost:1880
+Grafana: http://localhost:3000 (El usuario inicial es admin y la contraseña admin)
+
+Podemos acceder a la consola de LocalStack usando el navegador web en la URL https://app.localstack.cloud/inst/default/status
+Iniciando sesion con nuestro email de github donde tenemos el beneficio de students developer pack y ya nos escanea las instancias en ejecución en nuestro PC
+
+Configurar Node-RED para poder entender los .proto:
+Hay un tutorial sobre como integrarnos en la documentacion oficial de meshtastic\https://meshtastic.org/docs/software/integrations/mqtt/nodered/#3-using-protobuf-encoded-messages-with-a-protobuf-decode-node-and-the-meshtastic-protobuf-definitions
+
+Paso 1: Copiar los archivos .proto
+Necesitamos que Node-RED pueda leer esos archivos. Desde tu consola CMD o desde el explorador de Windows:
+	Dentro de tu nueva carpeta cloud\node-red-data, crea una subcarpeta llamada protos.
+	Ve a tu carpeta d:\TFM\MonitorAssist_Meshtastic_TFM\protobufs\meshtastic\ y copia todos los archivos .proto que hay dentro.
+	Pégalos dentro de la carpeta cloud\node-red-data\protos que acabas de crear.
+
+Paso 2: Instalar el Plugin en Node-RED
+- Abre Node-RED en el navegador (http://localhost:1880).
+- Ve al menú superior derecho (las tres rayitas) > Manage palette.
+- Ve a la pestaña Install, busca node-red-contrib-protobuf e instálalo. (Aparecerán unos nodos morados nuevos a la izquierda).
+
+Paso 3: Importar el flujo
+- En ese mismo menú de las tres rayitas de Node-RED, dale a Import.
+- Dale al botón de seleccionar archivo y busca el archivo monitorassist-flow.json que acabo de dejarte en tu carpeta cloud.
+- Dale a Import y arrastra el flujo a la pantalla.
+- Pulsa el botón rojo Deploy.
+¡Y magia! A partir de este momento, cualquier mensaje que envíe tu pulsera (PRIVATE_APP) y que el gateway suba a MQTT, será atrapado por Node-RED. Pasará por el primer nodo que quitará la envoltura de Meshtastic, pasará por el segundo nodo que quitará tu envoltura personalizada, y saldrá por el nodo final verde (JSON Final) como un objeto JSON limpio y perfecto con tu heart_rate, lat y lon, listo para guardar en tu DynamoDB.
+
+Haz estos tres pasos y dime si los nodos de Node-RED se ponen en verde (conectados).

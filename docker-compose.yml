@@ -1,0 +1,47 @@
+services:
+  localstack:
+    image: localstack/localstack-pro:latest
+    container_name: monitorassist-bbdd-mqtt
+    ports:
+      - "4566:4566"           # Puerto principal de la API de LocalStack
+      - "4510-4559:4510-4559" # Puertos adicionales
+    environment:
+      - LOCALSTACK_AUTH_TOKEN=ls-LiheWace-TORI-8753-qare-4230QeMo0e28
+      - SERVICES=iot,dynamodb           # Emulamos IoT Core y DynamoDB
+      - DEBUG=1
+      - DOCKER_HOST=unix:///var/run/docker.sock
+    volumes:
+      - "${LOCALSTACK_VOLUME_DIR:-./volume}:/var/lib/localstack"
+      - "/var/run/docker.sock:/var/run/docker.sock"
+      # Montamos nuestro script de inicialización para que LocalStack lo ejecute al arrancar
+      - "./init-aws.sh:/etc/localstack/init/ready.d/init-aws.sh"
+     
+  node-red:
+    image: nodered/node-red:latest
+    container_name: monitorassist-nodered
+    ports:
+      - "1880:1880"
+      - "1883:1883" # Puerto MQTT
+    volumes:
+      # Los datos de Node-RED (que vas a ignorar con el .gitignore)
+      - ./node-red-data:/data
+      # El archivo índice (Mapeado como solo lectura)
+      - ./protos/index.proto:/data/index.proto:ro
+      # Tu Git Submodule original (Mapeado como solo lectura)
+      - ./protobufs/meshtastic:/data/meshtastic:ro
+    depends_on:
+      - localstack
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: monitorassist-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin # Usuario 'admin', Contraseña 'admin'
+    volumes:
+      - grafana-data:/var/lib/grafana
+
+volumes:
+  node-red-data:
+  grafana-data:

@@ -1,0 +1,3 @@
+syntax = "proto3";
+import "meshtastic/mqtt.proto";
+import "meshtastic/monitor_assist.proto";
