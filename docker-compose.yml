@@ -23,12 +23,8 @@ services:
       - "1880:1880"
       - "1883:1883" # Puerto MQTT
     volumes:
-      # Los datos de Node-RED (que vas a ignorar con el .gitignore)
       - ./node-red-data:/data
-      # El archivo índice (Mapeado como solo lectura)
-      - ./protos/index.proto:/data/index.proto:ro
-      # Tu Git Submodule original (Mapeado como solo lectura)
-      - ./protobufs/meshtastic:/data/meshtastic:ro
+      - ./protos/meshtastic.json:/data/meshtastic.json:ro
     depends_on:
       - localstack
 

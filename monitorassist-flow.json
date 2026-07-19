@@ -1,94 +1,370 @@
 [
     {
-        "id": "mqtt_in_node",
-        "type": "mqtt in",
-        "name": "Recibir de Gateway",
-        "topic": "msh/+/2/c/#",
-        "qos": "2",
-        "datatype": "buffer",
-        "broker": "localstack_mqtt",
-        "x": 150,
-        "y": 100,
-        "wires": [
-            [
-                "proto_envelope"
-            ]
-        ]
+        "id": "fc471a747452251f",
+        "type": "tab",
+        "label": "Flujo 2",
+        "disabled": false,
+        "info": "",
+        "env": []
     },
     {
-        "id": "proto_envelope",
+        "id": "284ec2f88f3ce746",
         "type": "decode",
-        "name": "Decode ServiceEnvelope",
-        "protofile": "proto_mqtt",
+        "z": "fc471a747452251f",
+        "name": "decode Protobuf",
+        "protofile": "a0d4288141f6a629",
         "protoType": "meshtastic.ServiceEnvelope",
-        "x": 370,
-        "y": 100,
+        "x": 440,
+        "y": 260,
         "wires": [
             [
-                "extract_payload"
+                "c80d4d1fee7acc8d",
+                "a0af3288acb4b66d",
+                "07d83842bd9d3298"
             ]
         ]
     },
     {
-        "id": "extract_payload",
-        "type": "function",
-        "name": "Extraer Payload Binario",
-        "func": "// El gateway reenvía el paquete por el topic /c/ (clear)\n// Extraemos el payload binario de tu PRIVATE_APP\nif (msg.payload && msg.payload.packet && msg.payload.packet.decoded && msg.payload.packet.decoded.payload) {\n    // Pasamos el buffer binario al siguiente nodo Protobuf\n    msg.payload = msg.payload.packet.decoded.payload;\n    return msg;\n}\nreturn null; // Si no tiene payload, ignoramos",
-        "outputs": 1,
-        "x": 610,
-        "y": 100,
-        "wires": [
-            [
-                "proto_telemetry"
-            ]
-        ]
-    },
-    {
-        "id": "proto_telemetry",
-        "type": "decode",
-        "name": "Decode MonitorAssistTelemetry",
-        "protofile": "proto_monitor",
-        "protoType": "meshtastic.MonitorAssistTelemetry",
-        "x": 870,
-        "y": 100,
-        "wires": [
-            [
-                "debug_output"
-            ]
-        ]
-    },
-    {
-        "id": "debug_output",
+        "id": "967b3f490ca01866",
         "type": "debug",
-        "name": "JSON Final (¡Éxito!)",
+        "z": "fc471a747452251f",
+        "name": "channelId",
         "active": true,
         "tosidebar": true,
         "console": false,
         "tostatus": false,
         "complete": "payload",
         "targetType": "msg",
-        "x": 1130,
-        "y": 100,
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 871,
+        "y": 234,
         "wires": []
     },
     {
-        "id": "localstack_mqtt",
+        "id": "4cb7a25e00e4077f",
+        "type": "debug",
+        "z": "fc471a747452251f",
+        "name": "gatewayId",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 878,
+        "y": 270,
+        "wires": []
+    },
+    {
+        "id": "c80d4d1fee7acc8d",
+        "type": "debug",
+        "z": "fc471a747452251f",
+        "name": "entire payload",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 441,
+        "y": 162,
+        "wires": []
+    },
+    {
+        "id": "bbd6d1532cfab3b2",
+        "type": "comment",
+        "z": "fc471a747452251f",
+        "name": "Decode all cleartext text and position messages sent by Meshtastic devices into JSON without relying on JSON conversion on the device.",
+        "info": "",
+        "x": 520,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "779cea60ac9a4e25",
+        "type": "function",
+        "z": "fc471a747452251f",
+        "name": "function get the nested payload as base64",
+        "func": "msg.payload = msg.payload.packet.decoded.payload;\n\nlet bufferObj = Buffer.from(msg.payload, \"base64\");\n//let decodedString = bufferObj.toString(\"hex\");\nmsg.payload = bufferObj;\nmsg.topic=\"\";\n//if you don't zero out the protubufTopic it will try to\n//decode it as part of the mqtt service envelope instead\n//of two-stage decoding\nmsg.protobufType=null;\n\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 421,
+        "y": 542,
+        "wires": [
+            [
+                "591baf10cca2235b",
+                "73ea7cd8e68d4643"
+            ]
+        ]
+    },
+    {
+        "id": "f33186ec44b445fc",
+        "type": "debug",
+        "z": "fc471a747452251f",
+        "name": "portnum",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 870,
+        "y": 307,
+        "wires": []
+    },
+    {
+        "id": "591baf10cca2235b",
+        "type": "debug",
+        "z": "fc471a747452251f",
+        "name": "nested payload",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 361,
+        "y": 622,
+        "wires": []
+    },
+    {
+        "id": "f4f1cf7b6c325d96",
+        "type": "mqtt in",
+        "z": "fc471a747452251f",
+        "name": "Get MSGs from Broker",
+        "topic": "MonitorAssist/2/e/+/#",
+        "qos": "2",
+        "datatype": "buffer",
+        "broker": "42a646a018c500f6",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 221,
+        "y": 262,
+        "wires": [
+            [
+                "284ec2f88f3ce746"
+            ]
+        ]
+    },
+    {
+        "id": "a0af3288acb4b66d",
+        "type": "switch",
+        "z": "fc471a747452251f",
+        "name": "manual decoding of nested message from PRIVATE_APP portnum",
+        "property": "payload.packet.decoded.portnum",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "PRIVATE_APP",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 387,
+        "y": 482,
+        "wires": [
+            [
+                "779cea60ac9a4e25"
+            ]
+        ]
+    },
+    {
+        "id": "73ea7cd8e68d4643",
+        "type": "decode",
+        "z": "fc471a747452251f",
+        "name": "decode MonitorAssist Protobuf",
+        "protofile": "a0d4288141f6a629",
+        "protoType": "meshtastic.MonitorAssistTelemetry",
+        "x": 773,
+        "y": 525,
+        "wires": [
+            [
+                "d65e8aabba7e1d8b",
+                "287fb43b5116e801"
+            ]
+        ]
+    },
+    {
+        "id": "d65e8aabba7e1d8b",
+        "type": "debug",
+        "z": "fc471a747452251f",
+        "name": "MonitorAssist decoded",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 769,
+        "y": 584,
+        "wires": []
+    },
+    {
+        "id": "07d83842bd9d3298",
+        "type": "function",
+        "z": "fc471a747452251f",
+        "name": "Split Decoded 1",
+        "func": "var channelId = { payload: msg.payload.channelId};\nvar gatewayId = { payload: msg.payload.gatewayId};\nvar portnum = { payload: msg.payload.packet.decoded.portnum};\nvar fr= {payload: \"!\" + msg.payload.packet.from.toString(16)};\nvar to = {payload:\"!\"+ msg.payload.packet.to.toString(16)};\n\nreturn [channelId, gatewayId, portnum, fr, to ];",
+        "outputs": 5,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 663,
+        "y": 271,
+        "wires": [
+            [
+                "967b3f490ca01866"
+            ],
+            [
+                "4cb7a25e00e4077f"
+            ],
+            [
+                "f33186ec44b445fc"
+            ],
+            [
+                "7d5eab758a90cbc8"
+            ],
+            [
+                "b3d888b7e7be5235"
+            ]
+        ]
+    },
+    {
+        "id": "7d5eab758a90cbc8",
+        "type": "debug",
+        "z": "fc471a747452251f",
+        "name": "from",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 858,
+        "y": 342,
+        "wires": []
+    },
+    {
+        "id": "b3d888b7e7be5235",
+        "type": "debug",
+        "z": "fc471a747452251f",
+        "name": "to",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 857,
+        "y": 376,
+        "wires": []
+    },
+    {
+        "id": "287fb43b5116e801",
+        "type": "function",
+        "z": "fc471a747452251f",
+        "name": "Formateador TFM",
+        "func": "var nuevoMsg = {};\n\n// Interpretar flags\nvar state = \"Desconocido\";\nswitch (msg.payload.assistFlags) {\n    case 0: state = \"Normal\"; break;\n    case 1: state = \"Alerta Caida\"; break;\n    case 2: state = \"Alerta Pulso\"; break;\n}\nmsg.payload.assistState = state;\n\n// Fecha\nvar fecha = new Date(msg.payload.timestamp * 1000);\nmsg.payload.spainDate = fecha.toLocaleString('es-ES', { timeZone: 'Europe/Madrid' });\n\nif (msg.payload.lat && msg.payload.lon) {\n    msg.payload.latitudDecimal = msg.payload.lat / 10000000;\n    msg.payload.longitudDecimal = msg.payload.lon / 10000000;\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1110,
+        "y": 540,
+        "wires": [
+            [
+                "debug_formateado"
+            ]
+        ]
+    },
+    {
+        "id": "debug_formateado",
+        "type": "debug",
+        "z": "fc471a747452251f",
+        "name": "Telemetría para AWS",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1340,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "a0d4288141f6a629",
+        "type": "protobuf-file",
+        "protopath": "/data/meshtastic.json",
+        "watchFile": true,
+        "keepCase": false
+    },
+    {
+        "id": "42a646a018c500f6",
         "type": "mqtt-broker",
-        "name": "LocalStack MQTT",
-        "broker": "monitorassist-bbdd-mqtt",
-        "port": "4566",
-        "clientid": "nodered-client",
+        "name": "",
+        "broker": "host.docker.internal",
+        "port": 1883,
+        "clientid": "",
         "autoConnect": true,
-        "keepalive": "60"
+        "usetls": false,
+        "protocolVersion": "3",
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
     },
     {
-        "id": "proto_mqtt",
-        "type": "protobuf-file",
-        "protopath": "/data/protos/mqtt.proto"
-    },
-    {
-        "id": "proto_monitor",
-        "type": "protobuf-file",
-        "protopath": "/data/protos/monitor_assist.proto"
+        "id": "02962a501e722165",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-protobuf": "1.1.2"
+        }
     }
 ]

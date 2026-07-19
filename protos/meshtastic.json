@@ -1,0 +1,6538 @@
+{
+  "nested": {
+    "meshtastic": {
+      "options": {
+        "csharp_namespace": "Meshtastic.Protobufs",
+        "go_package": "github.com/meshtastic/go/generated",
+        "java_outer_classname": "MonitorAssistProtos",
+        "java_package": "org.meshtastic.proto",
+        "swift_prefix": ""
+      },
+      "nested": {
+        "ServiceEnvelope": {
+          "fields": {
+            "packet": {
+              "type": "MeshPacket",
+              "id": 1
+            },
+            "channelId": {
+              "type": "string",
+              "id": 2,
+              "protoName": "channel_id"
+            },
+            "gatewayId": {
+              "type": "string",
+              "id": 3,
+              "protoName": "gateway_id"
+            }
+          }
+        },
+        "MapReport": {
+          "fields": {
+            "longName": {
+              "type": "string",
+              "id": 1,
+              "protoName": "long_name"
+            },
+            "shortName": {
+              "type": "string",
+              "id": 2,
+              "protoName": "short_name"
+            },
+            "role": {
+              "type": "Config.DeviceConfig.Role",
+              "id": 3
+            },
+            "hwModel": {
+              "type": "HardwareModel",
+              "id": 4,
+              "protoName": "hw_model"
+            },
+            "firmwareVersion": {
+              "type": "string",
+              "id": 5,
+              "protoName": "firmware_version"
+            },
+            "region": {
+              "type": "Config.LoRaConfig.RegionCode",
+              "id": 6
+            },
+            "modemPreset": {
+              "type": "Config.LoRaConfig.ModemPreset",
+              "id": 7,
+              "protoName": "modem_preset"
+            },
+            "hasDefaultChannel": {
+              "type": "bool",
+              "id": 8,
+              "protoName": "has_default_channel"
+            },
+            "latitudeI": {
+              "type": "sfixed32",
+              "id": 9,
+              "protoName": "latitude_i"
+            },
+            "longitudeI": {
+              "type": "sfixed32",
+              "id": 10,
+              "protoName": "longitude_i"
+            },
+            "altitude": {
+              "type": "int32",
+              "id": 11
+            },
+            "positionPrecision": {
+              "type": "uint32",
+              "id": 12,
+              "protoName": "position_precision"
+            },
+            "numOnlineLocalNodes": {
+              "type": "uint32",
+              "id": 13,
+              "protoName": "num_online_local_nodes"
+            },
+            "hasOptedReportLocation": {
+              "type": "bool",
+              "id": 14,
+              "protoName": "has_opted_report_location"
+            }
+          }
+        },
+        "Config": {
+          "oneofs": {
+            "payloadVariant": {
+              "oneof": [
+                "device",
+                "position",
+                "power",
+                "network",
+                "display",
+                "lora",
+                "bluetooth",
+                "security",
+                "sessionkey",
+                "deviceUi"
+              ]
+            }
+          },
+          "fields": {
+            "device": {
+              "type": "DeviceConfig",
+              "id": 1
+            },
+            "position": {
+              "type": "PositionConfig",
+              "id": 2
+            },
+            "power": {
+              "type": "PowerConfig",
+              "id": 3
+            },
+            "network": {
+              "type": "NetworkConfig",
+              "id": 4
+            },
+            "display": {
+              "type": "DisplayConfig",
+              "id": 5
+            },
+            "lora": {
+              "type": "LoRaConfig",
+              "id": 6
+            },
+            "bluetooth": {
+              "type": "BluetoothConfig",
+              "id": 7
+            },
+            "security": {
+              "type": "SecurityConfig",
+              "id": 8
+            },
+            "sessionkey": {
+              "type": "SessionkeyConfig",
+              "id": 9
+            },
+            "deviceUi": {
+              "type": "DeviceUIConfig",
+              "id": 10,
+              "protoName": "device_ui"
+            }
+          },
+          "nested": {
+            "DeviceConfig": {
+              "fields": {
+                "role": {
+                  "type": "Role",
+                  "id": 1
+                },
+                "serialEnabled": {
+                  "type": "bool",
+                  "id": 2,
+                  "protoName": "serial_enabled",
+                  "options": {
+                    "deprecated": true
+                  }
+                },
+                "buttonGpio": {
+                  "type": "uint32",
+                  "id": 4,
+                  "protoName": "button_gpio"
+                },
+                "buzzerGpio": {
+                  "type": "uint32",
+                  "id": 5,
+                  "protoName": "buzzer_gpio"
+                },
+                "rebroadcastMode": {
+                  "type": "RebroadcastMode",
+                  "id": 6,
+                  "protoName": "rebroadcast_mode"
+                },
+                "nodeInfoBroadcastSecs": {
+                  "type": "uint32",
+                  "id": 7,
+                  "protoName": "node_info_broadcast_secs"
+                },
+                "doubleTapAsButtonPress": {
+                  "type": "bool",
+                  "id": 8,
+                  "protoName": "double_tap_as_button_press"
+                },
+                "isManaged": {
+                  "type": "bool",
+                  "id": 9,
+                  "protoName": "is_managed",
+                  "options": {
+                    "deprecated": true
+                  }
+                },
+                "disableTripleClick": {
+                  "type": "bool",
+                  "id": 10,
+                  "protoName": "disable_triple_click"
+                },
+                "tzdef": {
+                  "type": "string",
+                  "id": 11
+                },
+                "ledHeartbeatDisabled": {
+                  "type": "bool",
+                  "id": 12,
+                  "protoName": "led_heartbeat_disabled"
+                },
+                "buzzerMode": {
+                  "type": "BuzzerMode",
+                  "id": 13,
+                  "protoName": "buzzer_mode"
+                }
+              },
+              "nested": {
+                "Role": {
+                  "valuesOptions": {
+                    "ROUTER_CLIENT": {
+                      "deprecated": true
+                    },
+                    "REPEATER": {
+                      "deprecated": true
+                    }
+                  },
+                  "values": {
+                    "CLIENT": 0,
+                    "CLIENT_MUTE": 1,
+                    "ROUTER": 2,
+                    "ROUTER_CLIENT": 3,
+                    "REPEATER": 4,
+                    "TRACKER": 5,
+                    "SENSOR": 6,
+                    "TAK": 7,
+                    "CLIENT_HIDDEN": 8,
+                    "LOST_AND_FOUND": 9,
+                    "TAK_TRACKER": 10,
+                    "ROUTER_LATE": 11,
+                    "CLIENT_BASE": 12
+                  }
+                },
+                "RebroadcastMode": {
+                  "values": {
+                    "ALL": 0,
+                    "ALL_SKIP_DECODING": 1,
+                    "LOCAL_ONLY": 2,
+                    "KNOWN_ONLY": 3,
+                    "NONE": 4,
+                    "CORE_PORTNUMS_ONLY": 5
+                  }
+                },
+                "BuzzerMode": {
+                  "values": {
+                    "ALL_ENABLED": 0,
+                    "DISABLED": 1,
+                    "NOTIFICATIONS_ONLY": 2,
+                    "SYSTEM_ONLY": 3,
+                    "DIRECT_MSG_ONLY": 4
+                  }
+                }
+              }
+            },
+            "PositionConfig": {
+              "fields": {
+                "positionBroadcastSecs": {
+                  "type": "uint32",
+                  "id": 1,
+                  "protoName": "position_broadcast_secs"
+                },
+                "positionBroadcastSmartEnabled": {
+                  "type": "bool",
+                  "id": 2,
+                  "protoName": "position_broadcast_smart_enabled"
+                },
+                "fixedPosition": {
+                  "type": "bool",
+                  "id": 3,
+                  "protoName": "fixed_position"
+                },
+                "gpsEnabled": {
+                  "type": "bool",
+                  "id": 4,
+                  "protoName": "gps_enabled",
+                  "options": {
+                    "deprecated": true
+                  }
+                },
+                "gpsUpdateInterval": {
+                  "type": "uint32",
+                  "id": 5,
+                  "protoName": "gps_update_interval"
+                },
+                "gpsAttemptTime": {
+                  "type": "uint32",
+                  "id": 6,
+                  "protoName": "gps_attempt_time",
+                  "options": {
+                    "deprecated": true
+                  }
+                },
+                "positionFlags": {
+                  "type": "uint32",
+                  "id": 7,
+                  "protoName": "position_flags"
+                },
+                "rxGpio": {
+                  "type": "uint32",
+                  "id": 8,
+                  "protoName": "rx_gpio"
+                },
+                "txGpio": {
+                  "type": "uint32",
+                  "id": 9,
+                  "protoName": "tx_gpio"
+                },
+                "broadcastSmartMinimumDistance": {
+                  "type": "uint32",
+                  "id": 10,
+                  "protoName": "broadcast_smart_minimum_distance"
+                },
+                "broadcastSmartMinimumIntervalSecs": {
+                  "type": "uint32",
+                  "id": 11,
+                  "protoName": "broadcast_smart_minimum_interval_secs"
+                },
+                "gpsEnGpio": {
+                  "type": "uint32",
+                  "id": 12,
+                  "protoName": "gps_en_gpio"
+                },
+                "gpsMode": {
+                  "type": "GpsMode",
+                  "id": 13,
+                  "protoName": "gps_mode"
+                }
+              },
+              "nested": {
+                "PositionFlags": {
+                  "values": {
+                    "UNSET": 0,
+                    "ALTITUDE": 1,
+                    "ALTITUDE_MSL": 2,
+                    "GEOIDAL_SEPARATION": 4,
+                    "DOP": 8,
+                    "HVDOP": 16,
+                    "SATINVIEW": 32,
+                    "SEQ_NO": 64,
+                    "TIMESTAMP": 128,
+                    "HEADING": 256,
+                    "SPEED": 512
+                  }
+                },
+                "GpsMode": {
+                  "values": {
+                    "DISABLED": 0,
+                    "ENABLED": 1,
+                    "NOT_PRESENT": 2
+                  }
+                }
+              }
+            },
+            "PowerConfig": {
+              "fields": {
+                "isPowerSaving": {
+                  "type": "bool",
+                  "id": 1,
+                  "protoName": "is_power_saving"
+                },
+                "onBatteryShutdownAfterSecs": {
+                  "type": "uint32",
+                  "id": 2,
+                  "protoName": "on_battery_shutdown_after_secs"
+                },
+                "adcMultiplierOverride": {
+                  "type": "float",
+                  "id": 3,
+                  "protoName": "adc_multiplier_override"
+                },
+                "waitBluetoothSecs": {
+                  "type": "uint32",
+                  "id": 4,
+                  "protoName": "wait_bluetooth_secs"
+                },
+                "sdsSecs": {
+                  "type": "uint32",
+                  "id": 6,
+                  "protoName": "sds_secs"
+                },
+                "lsSecs": {
+                  "type": "uint32",
+                  "id": 7,
+                  "protoName": "ls_secs"
+                },
+                "minWakeSecs": {
+                  "type": "uint32",
+                  "id": 8,
+                  "protoName": "min_wake_secs"
+                },
+                "deviceBatteryInaAddress": {
+                  "type": "uint32",
+                  "id": 9,
+                  "protoName": "device_battery_ina_address"
+                },
+                "powermonEnables": {
+                  "type": "uint64",
+                  "id": 32,
+                  "protoName": "powermon_enables"
+                }
+              }
+            },
+            "NetworkConfig": {
+              "fields": {
+                "wifiEnabled": {
+                  "type": "bool",
+                  "id": 1,
+                  "protoName": "wifi_enabled"
+                },
+                "wifiSsid": {
+                  "type": "string",
+                  "id": 3,
+                  "protoName": "wifi_ssid"
+                },
+                "wifiPsk": {
+                  "type": "string",
+                  "id": 4,
+                  "protoName": "wifi_psk"
+                },
+                "ntpServer": {
+                  "type": "string",
+                  "id": 5,
+                  "protoName": "ntp_server"
+                },
+                "ethEnabled": {
+                  "type": "bool",
+                  "id": 6,
+                  "protoName": "eth_enabled"
+                },
+                "addressMode": {
+                  "type": "AddressMode",
+                  "id": 7,
+                  "protoName": "address_mode"
+                },
+                "ipv4Config": {
+                  "type": "IpV4Config",
+                  "id": 8,
+                  "protoName": "ipv4_config"
+                },
+                "rsyslogServer": {
+                  "type": "string",
+                  "id": 9,
+                  "protoName": "rsyslog_server"
+                },
+                "enabledProtocols": {
+                  "type": "uint32",
+                  "id": 10,
+                  "protoName": "enabled_protocols"
+                },
+                "ipv6Enabled": {
+                  "type": "bool",
+                  "id": 11,
+                  "protoName": "ipv6_enabled"
+                }
+              },
+              "nested": {
+                "AddressMode": {
+                  "values": {
+                    "DHCP": 0,
+                    "STATIC": 1
+                  }
+                },
+                "IpV4Config": {
+                  "fields": {
+                    "ip": {
+                      "type": "fixed32",
+                      "id": 1
+                    },
+                    "gateway": {
+                      "type": "fixed32",
+                      "id": 2
+                    },
+                    "subnet": {
+                      "type": "fixed32",
+                      "id": 3
+                    },
+                    "dns": {
+                      "type": "fixed32",
+                      "id": 4
+                    }
+                  }
+                },
+                "ProtocolFlags": {
+                  "values": {
+                    "NO_BROADCAST": 0,
+                    "UDP_BROADCAST": 1
+                  }
+                }
+              }
+            },
+            "DisplayConfig": {
+              "fields": {
+                "screenOnSecs": {
+                  "type": "uint32",
+                  "id": 1,
+                  "protoName": "screen_on_secs"
+                },
+                "gpsFormat": {
+                  "type": "DeprecatedGpsCoordinateFormat",
+                  "id": 2,
+                  "protoName": "gps_format",
+                  "options": {
+                    "deprecated": true
+                  }
+                },
+                "autoScreenCarouselSecs": {
+                  "type": "uint32",
+                  "id": 3,
+                  "protoName": "auto_screen_carousel_secs"
+                },
+                "compassNorthTop": {
+                  "type": "bool",
+                  "id": 4,
+                  "protoName": "compass_north_top",
+                  "options": {
+                    "deprecated": true
+                  }
+                },
+                "flipScreen": {
+                  "type": "bool",
+                  "id": 5,
+                  "protoName": "flip_screen"
+                },
+                "units": {
+                  "type": "DisplayUnits",
+                  "id": 6
+                },
+                "oled": {
+                  "type": "OledType",
+                  "id": 7
+                },
+                "displaymode": {
+                  "type": "DisplayMode",
+                  "id": 8
+                },
+                "headingBold": {
+                  "type": "bool",
+                  "id": 9,
+                  "protoName": "heading_bold"
+                },
+                "wakeOnTapOrMotion": {
+                  "type": "bool",
+                  "id": 10,
+                  "protoName": "wake_on_tap_or_motion"
+                },
+                "compassOrientation": {
+                  "type": "CompassOrientation",
+                  "id": 11,
+                  "protoName": "compass_orientation"
+                },
+                "use_12hClock": {
+                  "type": "bool",
+                  "id": 12,
+                  "protoName": "use_12h_clock"
+                },
+                "useLongNodeName": {
+                  "type": "bool",
+                  "id": 13,
+                  "protoName": "use_long_node_name"
+                },
+                "enableMessageBubbles": {
+                  "type": "bool",
+                  "id": 14,
+                  "protoName": "enable_message_bubbles"
+                }
+              },
+              "nested": {
+                "DeprecatedGpsCoordinateFormat": {
+                  "values": {
+                    "UNUSED": 0
+                  }
+                },
+                "DisplayUnits": {
+                  "values": {
+                    "METRIC": 0,
+                    "IMPERIAL": 1
+                  }
+                },
+                "OledType": {
+                  "values": {
+                    "OLED_AUTO": 0,
+                    "OLED_SSD1306": 1,
+                    "OLED_SH1106": 2,
+                    "OLED_SH1107": 3,
+                    "OLED_SH1107_128_128": 4,
+                    "OLED_SH1107_ROTATED": 5
+                  }
+                },
+                "DisplayMode": {
+                  "values": {
+                    "DEFAULT": 0,
+                    "TWOCOLOR": 1,
+                    "INVERTED": 2,
+                    "COLOR": 3
+                  }
+                },
+                "CompassOrientation": {
+                  "values": {
+                    "DEGREES_0": 0,
+                    "DEGREES_90": 1,
+                    "DEGREES_180": 2,
+                    "DEGREES_270": 3,
+                    "DEGREES_0_INVERTED": 4,
+                    "DEGREES_90_INVERTED": 5,
+                    "DEGREES_180_INVERTED": 6,
+                    "DEGREES_270_INVERTED": 7
+                  }
+                }
+              }
+            },
+            "LoRaConfig": {
+              "fields": {
+                "usePreset": {
+                  "type": "bool",
+                  "id": 1,
+                  "protoName": "use_preset"
+                },
+                "modemPreset": {
+                  "type": "ModemPreset",
+                  "id": 2,
+                  "protoName": "modem_preset"
+                },
+                "bandwidth": {
+                  "type": "uint32",
+                  "id": 3
+                },
+                "spreadFactor": {
+                  "type": "uint32",
+                  "id": 4,
+                  "protoName": "spread_factor"
+                },
+                "codingRate": {
+                  "type": "uint32",
+                  "id": 5,
+                  "protoName": "coding_rate"
+                },
+                "frequencyOffset": {
+                  "type": "float",
+                  "id": 6,
+                  "protoName": "frequency_offset"
+                },
+                "region": {
+                  "type": "RegionCode",
+                  "id": 7
+                },
+                "hopLimit": {
+                  "type": "uint32",
+                  "id": 8,
+                  "protoName": "hop_limit"
+                },
+                "txEnabled": {
+                  "type": "bool",
+                  "id": 9,
+                  "protoName": "tx_enabled"
+                },
+                "txPower": {
+                  "type": "int32",
+                  "id": 10,
+                  "protoName": "tx_power"
+                },
+                "channelNum": {
+                  "type": "uint32",
+                  "id": 11,
+                  "protoName": "channel_num"
+                },
+                "overrideDutyCycle": {
+                  "type": "bool",
+                  "id": 12,
+                  "protoName": "override_duty_cycle"
+                },
+                "sx126xRxBoostedGain": {
+                  "type": "bool",
+                  "id": 13,
+                  "protoName": "sx126x_rx_boosted_gain"
+                },
+                "overrideFrequency": {
+                  "type": "float",
+                  "id": 14,
+                  "protoName": "override_frequency"
+                },
+                "paFanDisabled": {
+                  "type": "bool",
+                  "id": 15,
+                  "protoName": "pa_fan_disabled"
+                },
+                "ignoreIncoming": {
+                  "rule": "repeated",
+                  "type": "uint32",
+                  "id": 103,
+                  "protoName": "ignore_incoming"
+                },
+                "ignoreMqtt": {
+                  "type": "bool",
+                  "id": 104,
+                  "protoName": "ignore_mqtt"
+                },
+                "configOkToMqtt": {
+                  "type": "bool",
+                  "id": 105,
+                  "protoName": "config_ok_to_mqtt"
+                },
+                "femLnaMode": {
+                  "type": "FEM_LNA_Mode",
+                  "id": 106,
+                  "protoName": "fem_lna_mode"
+                },
+                "serialHalOnly": {
+                  "type": "bool",
+                  "id": 107,
+                  "protoName": "serial_hal_only"
+                }
+              },
+              "nested": {
+                "RegionCode": {
+                  "values": {
+                    "UNSET": 0,
+                    "US": 1,
+                    "EU_433": 2,
+                    "EU_868": 3,
+                    "CN": 4,
+                    "JP": 5,
+                    "ANZ": 6,
+                    "KR": 7,
+                    "TW": 8,
+                    "RU": 9,
+                    "IN": 10,
+                    "NZ_865": 11,
+                    "TH": 12,
+                    "LORA_24": 13,
+                    "UA_433": 14,
+                    "UA_868": 15,
+                    "MY_433": 16,
+                    "MY_919": 17,
+                    "SG_923": 18,
+                    "PH_433": 19,
+                    "PH_868": 20,
+                    "PH_915": 21,
+                    "ANZ_433": 22,
+                    "KZ_433": 23,
+                    "KZ_863": 24,
+                    "NP_865": 25,
+                    "BR_902": 26,
+                    "ITU1_2M": 27,
+                    "ITU2_2M": 28,
+                    "EU_866": 29,
+                    "EU_874": 30,
+                    "EU_917": 31,
+                    "EU_N_868": 32,
+                    "ITU3_2M": 33
+                  }
+                },
+                "ModemPreset": {
+                  "valuesOptions": {
+                    "LONG_SLOW": {
+                      "deprecated": true
+                    },
+                    "VERY_LONG_SLOW": {
+                      "deprecated": true
+                    }
+                  },
+                  "values": {
+                    "LONG_FAST": 0,
+                    "LONG_SLOW": 1,
+                    "VERY_LONG_SLOW": 2,
+                    "MEDIUM_SLOW": 3,
+                    "MEDIUM_FAST": 4,
+                    "SHORT_SLOW": 5,
+                    "SHORT_FAST": 6,
+                    "LONG_MODERATE": 7,
+                    "SHORT_TURBO": 8,
+                    "LONG_TURBO": 9,
+                    "LITE_FAST": 10,
+                    "LITE_SLOW": 11,
+                    "NARROW_FAST": 12,
+                    "NARROW_SLOW": 13
+                  }
+                },
+                "FEM_LNA_Mode": {
+                  "values": {
+                    "DISABLED": 0,
+                    "ENABLED": 1,
+                    "NOT_PRESENT": 2
+                  }
+                }
+              }
+            },
+            "BluetoothConfig": {
+              "fields": {
+                "enabled": {
+                  "type": "bool",
+                  "id": 1
+                },
+                "mode": {
+                  "type": "PairingMode",
+                  "id": 2
+                },
+                "fixedPin": {
+                  "type": "uint32",
+                  "id": 3,
+                  "protoName": "fixed_pin"
+                }
+              },
+              "nested": {
+                "PairingMode": {
+                  "values": {
+                    "RANDOM_PIN": 0,
+                    "FIXED_PIN": 1,
+                    "NO_PIN": 2
+                  }
+                }
+              }
+            },
+            "SecurityConfig": {
+              "fields": {
+                "publicKey": {
+                  "type": "bytes",
+                  "id": 1,
+                  "protoName": "public_key"
+                },
+                "privateKey": {
+                  "type": "bytes",
+                  "id": 2,
+                  "protoName": "private_key"
+                },
+                "adminKey": {
+                  "rule": "repeated",
+                  "type": "bytes",
+                  "id": 3,
+                  "protoName": "admin_key"
+                },
+                "isManaged": {
+                  "type": "bool",
+                  "id": 4,
+                  "protoName": "is_managed"
+                },
+                "serialEnabled": {
+                  "type": "bool",
+                  "id": 5,
+                  "protoName": "serial_enabled"
+                },
+                "debugLogApiEnabled": {
+                  "type": "bool",
+                  "id": 6,
+                  "protoName": "debug_log_api_enabled"
+                },
+                "adminChannelEnabled": {
+                  "type": "bool",
+                  "id": 8,
+                  "protoName": "admin_channel_enabled"
+                }
+              }
+            },
+            "SessionkeyConfig": {
+              "fields": {}
+            }
+          }
+        },
+        "DeviceUIConfig": {
+          "fields": {
+            "version": {
+              "type": "uint32",
+              "id": 1
+            },
+            "screenBrightness": {
+              "type": "uint32",
+              "id": 2,
+              "protoName": "screen_brightness"
+            },
+            "screenTimeout": {
+              "type": "uint32",
+              "id": 3,
+              "protoName": "screen_timeout"
+            },
+            "screenLock": {
+              "type": "bool",
+              "id": 4,
+              "protoName": "screen_lock"
+            },
+            "settingsLock": {
+              "type": "bool",
+              "id": 5,
+              "protoName": "settings_lock"
+            },
+            "pinCode": {
+              "type": "uint32",
+              "id": 6,
+              "protoName": "pin_code"
+            },
+            "theme": {
+              "type": "Theme",
+              "id": 7
+            },
+            "alertEnabled": {
+              "type": "bool",
+              "id": 8,
+              "protoName": "alert_enabled"
+            },
+            "bannerEnabled": {
+              "type": "bool",
+              "id": 9,
+              "protoName": "banner_enabled"
+            },
+            "ringToneId": {
+              "type": "uint32",
+              "id": 10,
+              "protoName": "ring_tone_id"
+            },
+            "language": {
+              "type": "Language",
+              "id": 11
+            },
+            "nodeFilter": {
+              "type": "NodeFilter",
+              "id": 12,
+              "protoName": "node_filter"
+            },
+            "nodeHighlight": {
+              "type": "NodeHighlight",
+              "id": 13,
+              "protoName": "node_highlight"
+            },
+            "calibrationData": {
+              "type": "bytes",
+              "id": 14,
+              "protoName": "calibration_data"
+            },
+            "mapData": {
+              "type": "Map",
+              "id": 15,
+              "protoName": "map_data"
+            },
+            "compassMode": {
+              "type": "CompassMode",
+              "id": 16,
+              "protoName": "compass_mode"
+            },
+            "screenRgbColor": {
+              "type": "uint32",
+              "id": 17,
+              "protoName": "screen_rgb_color"
+            },
+            "isClockfaceAnalog": {
+              "type": "bool",
+              "id": 18,
+              "protoName": "is_clockface_analog"
+            },
+            "gpsFormat": {
+              "type": "GpsCoordinateFormat",
+              "id": 19,
+              "protoName": "gps_format"
+            }
+          },
+          "nested": {
+            "GpsCoordinateFormat": {
+              "values": {
+                "DEC": 0,
+                "DMS": 1,
+                "UTM": 2,
+                "MGRS": 3,
+                "OLC": 4,
+                "OSGR": 5,
+                "MLS": 6
+              }
+            }
+          }
+        },
+        "NodeFilter": {
+          "fields": {
+            "unknownSwitch": {
+              "type": "bool",
+              "id": 1,
+              "protoName": "unknown_switch"
+            },
+            "offlineSwitch": {
+              "type": "bool",
+              "id": 2,
+              "protoName": "offline_switch"
+            },
+            "publicKeySwitch": {
+              "type": "bool",
+              "id": 3,
+              "protoName": "public_key_switch"
+            },
+            "hopsAway": {
+              "type": "int32",
+              "id": 4,
+              "protoName": "hops_away"
+            },
+            "positionSwitch": {
+              "type": "bool",
+              "id": 5,
+              "protoName": "position_switch"
+            },
+            "nodeName": {
+              "type": "string",
+              "id": 6,
+              "protoName": "node_name"
+            },
+            "channel": {
+              "type": "int32",
+              "id": 7
+            }
+          }
+        },
+        "NodeHighlight": {
+          "fields": {
+            "chatSwitch": {
+              "type": "bool",
+              "id": 1,
+              "protoName": "chat_switch"
+            },
+            "positionSwitch": {
+              "type": "bool",
+              "id": 2,
+              "protoName": "position_switch"
+            },
+            "telemetrySwitch": {
+              "type": "bool",
+              "id": 3,
+              "protoName": "telemetry_switch"
+            },
+            "iaqSwitch": {
+              "type": "bool",
+              "id": 4,
+              "protoName": "iaq_switch"
+            },
+            "nodeName": {
+              "type": "string",
+              "id": 5,
+              "protoName": "node_name"
+            }
+          }
+        },
+        "GeoPoint": {
+          "fields": {
+            "zoom": {
+              "type": "int32",
+              "id": 1
+            },
+            "latitude": {
+              "type": "int32",
+              "id": 2
+            },
+            "longitude": {
+              "type": "int32",
+              "id": 3
+            }
+          }
+        },
+        "Map": {
+          "fields": {
+            "home": {
+              "type": "GeoPoint",
+              "id": 1
+            },
+            "style": {
+              "type": "string",
+              "id": 2
+            },
+            "followGps": {
+              "type": "bool",
+              "id": 3,
+              "protoName": "follow_gps"
+            }
+          }
+        },
+        "CompassMode": {
+          "values": {
+            "DYNAMIC": 0,
+            "FIXED_RING": 1,
+            "FREEZE_HEADING": 2
+          }
+        },
+        "Theme": {
+          "values": {
+            "DARK": 0,
+            "LIGHT": 1,
+            "RED": 2
+          }
+        },
+        "Language": {
+          "values": {
+            "ENGLISH": 0,
+            "FRENCH": 1,
+            "GERMAN": 2,
+            "ITALIAN": 3,
+            "PORTUGUESE": 4,
+            "SPANISH": 5,
+            "SWEDISH": 6,
+            "FINNISH": 7,
+            "POLISH": 8,
+            "TURKISH": 9,
+            "SERBIAN": 10,
+            "RUSSIAN": 11,
+            "DUTCH": 12,
+            "GREEK": 13,
+            "NORWEGIAN": 14,
+            "SLOVENIAN": 15,
+            "UKRAINIAN": 16,
+            "BULGARIAN": 17,
+            "CZECH": 18,
+            "DANISH": 19,
+            "SIMPLIFIED_CHINESE": 30,
+            "TRADITIONAL_CHINESE": 31
+          }
+        },
+        "Position": {
+          "oneofs": {
+            "_latitudeI": {
+              "oneof": [
+                "latitudeI"
+              ]
+            },
+            "_longitudeI": {
+              "oneof": [
+                "longitudeI"
+              ]
+            },
+            "_altitude": {
+              "oneof": [
+                "altitude"
+              ]
+            },
+            "_altitudeHae": {
+              "oneof": [
+                "altitudeHae"
+              ]
+            },
+            "_altitudeGeoidalSeparation": {
+              "oneof": [
+                "altitudeGeoidalSeparation"
+              ]
+            },
+            "_groundSpeed": {
+              "oneof": [
+                "groundSpeed"
+              ]
+            },
+            "_groundTrack": {
+              "oneof": [
+                "groundTrack"
+              ]
+            }
+          },
+          "fields": {
+            "latitudeI": {
+              "type": "sfixed32",
+              "id": 1,
+              "protoName": "latitude_i",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "longitudeI": {
+              "type": "sfixed32",
+              "id": 2,
+              "protoName": "longitude_i",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "altitude": {
+              "type": "int32",
+              "id": 3,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "time": {
+              "type": "fixed32",
+              "id": 4
+            },
+            "locationSource": {
+              "type": "LocSource",
+              "id": 5,
+              "protoName": "location_source"
+            },
+            "altitudeSource": {
+              "type": "AltSource",
+              "id": 6,
+              "protoName": "altitude_source"
+            },
+            "timestamp": {
+              "type": "fixed32",
+              "id": 7
+            },
+            "timestampMillisAdjust": {
+              "type": "int32",
+              "id": 8,
+              "protoName": "timestamp_millis_adjust"
+            },
+            "altitudeHae": {
+              "type": "sint32",
+              "id": 9,
+              "protoName": "altitude_hae",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "altitudeGeoidalSeparation": {
+              "type": "sint32",
+              "id": 10,
+              "protoName": "altitude_geoidal_separation",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "PDOP": {
+              "type": "uint32",
+              "id": 11
+            },
+            "HDOP": {
+              "type": "uint32",
+              "id": 12
+            },
+            "VDOP": {
+              "type": "uint32",
+              "id": 13
+            },
+            "gpsAccuracy": {
+              "type": "uint32",
+              "id": 14,
+              "protoName": "gps_accuracy"
+            },
+            "groundSpeed": {
+              "type": "uint32",
+              "id": 15,
+              "protoName": "ground_speed",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "groundTrack": {
+              "type": "uint32",
+              "id": 16,
+              "protoName": "ground_track",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "fixQuality": {
+              "type": "uint32",
+              "id": 17,
+              "protoName": "fix_quality"
+            },
+            "fixType": {
+              "type": "uint32",
+              "id": 18,
+              "protoName": "fix_type"
+            },
+            "satsInView": {
+              "type": "uint32",
+              "id": 19,
+              "protoName": "sats_in_view"
+            },
+            "sensorId": {
+              "type": "uint32",
+              "id": 20,
+              "protoName": "sensor_id"
+            },
+            "nextUpdate": {
+              "type": "uint32",
+              "id": 21,
+              "protoName": "next_update"
+            },
+            "seqNumber": {
+              "type": "uint32",
+              "id": 22,
+              "protoName": "seq_number"
+            },
+            "precisionBits": {
+              "type": "uint32",
+              "id": 23,
+              "protoName": "precision_bits"
+            }
+          },
+          "nested": {
+            "LocSource": {
+              "values": {
+                "LOC_UNSET": 0,
+                "LOC_MANUAL": 1,
+                "LOC_INTERNAL": 2,
+                "LOC_EXTERNAL": 3
+              }
+            },
+            "AltSource": {
+              "values": {
+                "ALT_UNSET": 0,
+                "ALT_MANUAL": 1,
+                "ALT_INTERNAL": 2,
+                "ALT_EXTERNAL": 3,
+                "ALT_BAROMETRIC": 4
+              }
+            }
+          }
+        },
+        "HardwareModel": {
+          "values": {
+            "UNSET": 0,
+            "TLORA_V2": 1,
+            "TLORA_V1": 2,
+            "TLORA_V2_1_1P6": 3,
+            "TBEAM": 4,
+            "HELTEC_V2_0": 5,
+            "TBEAM_V0P7": 6,
+            "T_ECHO": 7,
+            "TLORA_V1_1P3": 8,
+            "RAK4631": 9,
+            "HELTEC_V2_1": 10,
+            "HELTEC_V1": 11,
+            "LILYGO_TBEAM_S3_CORE": 12,
+            "RAK11200": 13,
+            "NANO_G1": 14,
+            "TLORA_V2_1_1P8": 15,
+            "TLORA_T3_S3": 16,
+            "NANO_G1_EXPLORER": 17,
+            "NANO_G2_ULTRA": 18,
+            "LORA_TYPE": 19,
+            "WIPHONE": 20,
+            "WIO_WM1110": 21,
+            "RAK2560": 22,
+            "HELTEC_HRU_3601": 23,
+            "HELTEC_WIRELESS_BRIDGE": 24,
+            "STATION_G1": 25,
+            "RAK11310": 26,
+            "SENSELORA_RP2040": 27,
+            "SENSELORA_S3": 28,
+            "CANARYONE": 29,
+            "RP2040_LORA": 30,
+            "STATION_G2": 31,
+            "LORA_RELAY_V1": 32,
+            "T_ECHO_PLUS": 33,
+            "PPR": 34,
+            "GENIEBLOCKS": 35,
+            "NRF52_UNKNOWN": 36,
+            "PORTDUINO": 37,
+            "ANDROID_SIM": 38,
+            "DIY_V1": 39,
+            "NRF52840_PCA10059": 40,
+            "DR_DEV": 41,
+            "M5STACK": 42,
+            "HELTEC_V3": 43,
+            "HELTEC_WSL_V3": 44,
+            "BETAFPV_2400_TX": 45,
+            "BETAFPV_900_NANO_TX": 46,
+            "RPI_PICO": 47,
+            "HELTEC_WIRELESS_TRACKER": 48,
+            "HELTEC_WIRELESS_PAPER": 49,
+            "T_DECK": 50,
+            "T_WATCH_S3": 51,
+            "PICOMPUTER_S3": 52,
+            "HELTEC_HT62": 53,
+            "EBYTE_ESP32_S3": 54,
+            "ESP32_S3_PICO": 55,
+            "CHATTER_2": 56,
+            "HELTEC_WIRELESS_PAPER_V1_0": 57,
+            "HELTEC_WIRELESS_TRACKER_V1_0": 58,
+            "UNPHONE": 59,
+            "TD_LORAC": 60,
+            "CDEBYTE_EORA_S3": 61,
+            "TWC_MESH_V4": 62,
+            "NRF52_PROMICRO_DIY": 63,
+            "RADIOMASTER_900_BANDIT_NANO": 64,
+            "HELTEC_CAPSULE_SENSOR_V3": 65,
+            "HELTEC_VISION_MASTER_T190": 66,
+            "HELTEC_VISION_MASTER_E213": 67,
+            "HELTEC_VISION_MASTER_E290": 68,
+            "HELTEC_MESH_NODE_T114": 69,
+            "SENSECAP_INDICATOR": 70,
+            "TRACKER_T1000_E": 71,
+            "RAK3172": 72,
+            "WIO_E5": 73,
+            "RADIOMASTER_900_BANDIT": 74,
+            "ME25LS01_4Y10TD": 75,
+            "RP2040_FEATHER_RFM95": 76,
+            "M5STACK_COREBASIC": 77,
+            "M5STACK_CORE2": 78,
+            "RPI_PICO2": 79,
+            "M5STACK_CORES3": 80,
+            "SEEED_XIAO_S3": 81,
+            "MS24SF1": 82,
+            "TLORA_C6": 83,
+            "WISMESH_TAP": 84,
+            "ROUTASTIC": 85,
+            "MESH_TAB": 86,
+            "MESHLINK": 87,
+            "XIAO_NRF52_KIT": 88,
+            "THINKNODE_M1": 89,
+            "THINKNODE_M2": 90,
+            "T_ETH_ELITE": 91,
+            "HELTEC_SENSOR_HUB": 92,
+            "MUZI_BASE": 93,
+            "HELTEC_MESH_POCKET": 94,
+            "SEEED_SOLAR_NODE": 95,
+            "NOMADSTAR_METEOR_PRO": 96,
+            "CROWPANEL": 97,
+            "LINK_32": 98,
+            "SEEED_WIO_TRACKER_L1": 99,
+            "SEEED_WIO_TRACKER_L1_EINK": 100,
+            "MUZI_R1_NEO": 101,
+            "T_DECK_PRO": 102,
+            "T_LORA_PAGER": 103,
+            "M5STACK_RESERVED": 104,
+            "WISMESH_TAG": 105,
+            "RAK3312": 106,
+            "THINKNODE_M5": 107,
+            "HELTEC_MESH_SOLAR": 108,
+            "T_ECHO_LITE": 109,
+            "HELTEC_V4": 110,
+            "M5STACK_C6L": 111,
+            "M5STACK_CARDPUTER_ADV": 112,
+            "HELTEC_WIRELESS_TRACKER_V2": 113,
+            "T_WATCH_ULTRA": 114,
+            "THINKNODE_M3": 115,
+            "WISMESH_TAP_V2": 116,
+            "RAK3401": 117,
+            "RAK6421": 118,
+            "THINKNODE_M4": 119,
+            "THINKNODE_M6": 120,
+            "MESHSTICK_1262": 121,
+            "TBEAM_1_WATT": 122,
+            "T5_S3_EPAPER_PRO": 123,
+            "TBEAM_BPF": 124,
+            "MINI_EPAPER_S3": 125,
+            "TDISPLAY_S3_PRO": 126,
+            "HELTEC_MESH_NODE_T096": 127,
+            "TRACKER_T1000_E_PRO": 128,
+            "THINKNODE_M7": 129,
+            "THINKNODE_M8": 130,
+            "THINKNODE_M9": 131,
+            "HELTEC_V4_R8": 132,
+            "HELTEC_MESH_NODE_T1": 133,
+            "STATION_G3": 134,
+            "T_IMPULSE_PLUS": 135,
+            "T_ECHO_CARD": 136,
+            "SEEED_WIO_TRACKER_L2": 137,
+            "CROWPANEL_P4": 138,
+            "HELTEC_MESH_TOWER_V2": 139,
+            "MESHNOLOGY_W10": 140,
+            "PRIVATE_HW": 255
+          }
+        },
+        "User": {
+          "oneofs": {
+            "_isUnmessagable": {
+              "oneof": [
+                "isUnmessagable"
+              ]
+            }
+          },
+          "fields": {
+            "id": {
+              "type": "string",
+              "id": 1
+            },
+            "longName": {
+              "type": "string",
+              "id": 2,
+              "protoName": "long_name"
+            },
+            "shortName": {
+              "type": "string",
+              "id": 3,
+              "protoName": "short_name"
+            },
+            "macaddr": {
+              "type": "bytes",
+              "id": 4,
+              "options": {
+                "deprecated": true
+              }
+            },
+            "hwModel": {
+              "type": "HardwareModel",
+              "id": 5,
+              "protoName": "hw_model"
+            },
+            "isLicensed": {
+              "type": "bool",
+              "id": 6,
+              "protoName": "is_licensed"
+            },
+            "role": {
+              "type": "Config.DeviceConfig.Role",
+              "id": 7
+            },
+            "publicKey": {
+              "type": "bytes",
+              "id": 8,
+              "protoName": "public_key"
+            },
+            "isUnmessagable": {
+              "type": "bool",
+              "id": 9,
+              "protoName": "is_unmessagable",
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "RouteDiscovery": {
+          "fields": {
+            "route": {
+              "rule": "repeated",
+              "type": "fixed32",
+              "id": 1
+            },
+            "snrTowards": {
+              "rule": "repeated",
+              "type": "int32",
+              "id": 2,
+              "protoName": "snr_towards"
+            },
+            "routeBack": {
+              "rule": "repeated",
+              "type": "fixed32",
+              "id": 3,
+              "protoName": "route_back"
+            },
+            "snrBack": {
+              "rule": "repeated",
+              "type": "int32",
+              "id": 4,
+              "protoName": "snr_back"
+            }
+          }
+        },
+        "Routing": {
+          "oneofs": {
+            "variant": {
+              "oneof": [
+                "routeRequest",
+                "routeReply",
+                "errorReason"
+              ]
+            }
+          },
+          "fields": {
+            "routeRequest": {
+              "type": "RouteDiscovery",
+              "id": 1,
+              "protoName": "route_request"
+            },
+            "routeReply": {
+              "type": "RouteDiscovery",
+              "id": 2,
+              "protoName": "route_reply"
+            },
+            "errorReason": {
+              "type": "Error",
+              "id": 3,
+              "protoName": "error_reason"
+            }
+          },
+          "nested": {
+            "Error": {
+              "values": {
+                "NONE": 0,
+                "NO_ROUTE": 1,
+                "GOT_NAK": 2,
+                "TIMEOUT": 3,
+                "NO_INTERFACE": 4,
+                "MAX_RETRANSMIT": 5,
+                "NO_CHANNEL": 6,
+                "TOO_LARGE": 7,
+                "NO_RESPONSE": 8,
+                "DUTY_CYCLE_LIMIT": 9,
+                "BAD_REQUEST": 32,
+                "NOT_AUTHORIZED": 33,
+                "PKI_FAILED": 34,
+                "PKI_UNKNOWN_PUBKEY": 35,
+                "ADMIN_BAD_SESSION_KEY": 36,
+                "ADMIN_PUBLIC_KEY_UNAUTHORIZED": 37,
+                "RATE_LIMIT_EXCEEDED": 38,
+                "PKI_SEND_FAIL_PUBLIC_KEY": 39
+              }
+            }
+          }
+        },
+        "Data": {
+          "oneofs": {
+            "_bitfield": {
+              "oneof": [
+                "bitfield"
+              ]
+            }
+          },
+          "fields": {
+            "portnum": {
+              "type": "PortNum",
+              "id": 1
+            },
+            "payload": {
+              "type": "bytes",
+              "id": 2
+            },
+            "wantResponse": {
+              "type": "bool",
+              "id": 3,
+              "protoName": "want_response"
+            },
+            "dest": {
+              "type": "fixed32",
+              "id": 4
+            },
+            "source": {
+              "type": "fixed32",
+              "id": 5
+            },
+            "requestId": {
+              "type": "fixed32",
+              "id": 6,
+              "protoName": "request_id"
+            },
+            "replyId": {
+              "type": "fixed32",
+              "id": 7,
+              "protoName": "reply_id"
+            },
+            "emoji": {
+              "type": "fixed32",
+              "id": 8
+            },
+            "bitfield": {
+              "type": "uint32",
+              "id": 9,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "KeyVerification": {
+          "fields": {
+            "nonce": {
+              "type": "uint64",
+              "id": 1
+            },
+            "hash1": {
+              "type": "bytes",
+              "id": 2
+            },
+            "hash2": {
+              "type": "bytes",
+              "id": 3
+            }
+          }
+        },
+        "StoreForwardPlusPlus": {
+          "fields": {
+            "sfppMessageType": {
+              "type": "SFPP_message_type",
+              "id": 1,
+              "protoName": "sfpp_message_type"
+            },
+            "messageHash": {
+              "type": "bytes",
+              "id": 2,
+              "protoName": "message_hash"
+            },
+            "commitHash": {
+              "type": "bytes",
+              "id": 3,
+              "protoName": "commit_hash"
+            },
+            "rootHash": {
+              "type": "bytes",
+              "id": 4,
+              "protoName": "root_hash"
+            },
+            "message": {
+              "type": "bytes",
+              "id": 5
+            },
+            "encapsulatedId": {
+              "type": "uint32",
+              "id": 6,
+              "protoName": "encapsulated_id"
+            },
+            "encapsulatedTo": {
+              "type": "uint32",
+              "id": 7,
+              "protoName": "encapsulated_to"
+            },
+            "encapsulatedFrom": {
+              "type": "uint32",
+              "id": 8,
+              "protoName": "encapsulated_from"
+            },
+            "encapsulatedRxtime": {
+              "type": "uint32",
+              "id": 9,
+              "protoName": "encapsulated_rxtime"
+            },
+            "chainCount": {
+              "type": "uint32",
+              "id": 10,
+              "protoName": "chain_count"
+            }
+          },
+          "nested": {
+            "SFPP_message_type": {
+              "values": {
+                "CANON_ANNOUNCE": 0,
+                "CHAIN_QUERY": 1,
+                "LINK_REQUEST": 3,
+                "LINK_PROVIDE": 4,
+                "LINK_PROVIDE_FIRSTHALF": 5,
+                "LINK_PROVIDE_SECONDHALF": 6
+              }
+            }
+          }
+        },
+        "RemoteShell": {
+          "fields": {
+            "op": {
+              "type": "OpCode",
+              "id": 1
+            },
+            "sessionId": {
+              "type": "uint32",
+              "id": 2,
+              "protoName": "session_id"
+            },
+            "seq": {
+              "type": "uint32",
+              "id": 3
+            },
+            "ackSeq": {
+              "type": "uint32",
+              "id": 4,
+              "protoName": "ack_seq"
+            },
+            "payload": {
+              "type": "bytes",
+              "id": 5
+            },
+            "cols": {
+              "type": "uint32",
+              "id": 6
+            },
+            "rows": {
+              "type": "uint32",
+              "id": 7
+            },
+            "flags": {
+              "type": "uint32",
+              "id": 8
+            },
+            "lastTxSeq": {
+              "type": "uint32",
+              "id": 9,
+              "protoName": "last_tx_seq"
+            },
+            "lastRxSeq": {
+              "type": "uint32",
+              "id": 10,
+              "protoName": "last_rx_seq"
+            }
+          },
+          "nested": {
+            "OpCode": {
+              "values": {
+                "OP_UNSET": 0,
+                "OPEN": 1,
+                "INPUT": 2,
+                "RESIZE": 3,
+                "CLOSE": 4,
+                "PING": 5,
+                "ACK": 6,
+                "OPEN_OK": 64,
+                "OUTPUT": 65,
+                "CLOSED": 66,
+                "ERROR": 67,
+                "PONG": 68
+              }
+            }
+          }
+        },
+        "Waypoint": {
+          "oneofs": {
+            "_latitudeI": {
+              "oneof": [
+                "latitudeI"
+              ]
+            },
+            "_longitudeI": {
+              "oneof": [
+                "longitudeI"
+              ]
+            }
+          },
+          "fields": {
+            "id": {
+              "type": "uint32",
+              "id": 1
+            },
+            "latitudeI": {
+              "type": "sfixed32",
+              "id": 2,
+              "protoName": "latitude_i",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "longitudeI": {
+              "type": "sfixed32",
+              "id": 3,
+              "protoName": "longitude_i",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "expire": {
+              "type": "uint32",
+              "id": 4
+            },
+            "lockedTo": {
+              "type": "uint32",
+              "id": 5,
+              "protoName": "locked_to"
+            },
+            "name": {
+              "type": "string",
+              "id": 6
+            },
+            "description": {
+              "type": "string",
+              "id": 7
+            },
+            "icon": {
+              "type": "fixed32",
+              "id": 8
+            }
+          }
+        },
+        "StatusMessage": {
+          "fields": {
+            "status": {
+              "type": "string",
+              "id": 1
+            }
+          }
+        },
+        "MqttClientProxyMessage": {
+          "oneofs": {
+            "payloadVariant": {
+              "oneof": [
+                "data",
+                "text"
+              ]
+            }
+          },
+          "fields": {
+            "topic": {
+              "type": "string",
+              "id": 1
+            },
+            "data": {
+              "type": "bytes",
+              "id": 2
+            },
+            "text": {
+              "type": "string",
+              "id": 3
+            },
+            "retained": {
+              "type": "bool",
+              "id": 4
+            }
+          }
+        },
+        "MeshPacket": {
+          "oneofs": {
+            "payloadVariant": {
+              "oneof": [
+                "decoded",
+                "encrypted"
+              ]
+            }
+          },
+          "fields": {
+            "from": {
+              "type": "fixed32",
+              "id": 1
+            },
+            "to": {
+              "type": "fixed32",
+              "id": 2
+            },
+            "channel": {
+              "type": "uint32",
+              "id": 3
+            },
+            "decoded": {
+              "type": "Data",
+              "id": 4
+            },
+            "encrypted": {
+              "type": "bytes",
+              "id": 5
+            },
+            "id": {
+              "type": "fixed32",
+              "id": 6
+            },
+            "rxTime": {
+              "type": "fixed32",
+              "id": 7,
+              "protoName": "rx_time"
+            },
+            "rxSnr": {
+              "type": "float",
+              "id": 8,
+              "protoName": "rx_snr"
+            },
+            "hopLimit": {
+              "type": "uint32",
+              "id": 9,
+              "protoName": "hop_limit"
+            },
+            "wantAck": {
+              "type": "bool",
+              "id": 10,
+              "protoName": "want_ack"
+            },
+            "priority": {
+              "type": "Priority",
+              "id": 11
+            },
+            "rxRssi": {
+              "type": "int32",
+              "id": 12,
+              "protoName": "rx_rssi"
+            },
+            "delayed": {
+              "type": "Delayed",
+              "id": 13,
+              "options": {
+                "deprecated": true
+              }
+            },
+            "viaMqtt": {
+              "type": "bool",
+              "id": 14,
+              "protoName": "via_mqtt"
+            },
+            "hopStart": {
+              "type": "uint32",
+              "id": 15,
+              "protoName": "hop_start"
+            },
+            "publicKey": {
+              "type": "bytes",
+              "id": 16,
+              "protoName": "public_key"
+            },
+            "pkiEncrypted": {
+              "type": "bool",
+              "id": 17,
+              "protoName": "pki_encrypted"
+            },
+            "nextHop": {
+              "type": "uint32",
+              "id": 18,
+              "protoName": "next_hop"
+            },
+            "relayNode": {
+              "type": "uint32",
+              "id": 19,
+              "protoName": "relay_node"
+            },
+            "txAfter": {
+              "type": "uint32",
+              "id": 20,
+              "protoName": "tx_after"
+            },
+            "transportMechanism": {
+              "type": "TransportMechanism",
+              "id": 21,
+              "protoName": "transport_mechanism"
+            }
+          },
+          "nested": {
+            "Priority": {
+              "values": {
+                "UNSET": 0,
+                "MIN": 1,
+                "BACKGROUND": 10,
+                "DEFAULT": 64,
+                "RELIABLE": 70,
+                "RESPONSE": 80,
+                "HIGH": 100,
+                "ALERT": 110,
+                "ACK": 120,
+                "MAX": 127
+              }
+            },
+            "Delayed": {
+              "values": {
+                "NO_DELAY": 0,
+                "DELAYED_BROADCAST": 1,
+                "DELAYED_DIRECT": 2
+              }
+            },
+            "TransportMechanism": {
+              "values": {
+                "TRANSPORT_INTERNAL": 0,
+                "TRANSPORT_LORA": 1,
+                "TRANSPORT_LORA_ALT1": 2,
+                "TRANSPORT_LORA_ALT2": 3,
+                "TRANSPORT_LORA_ALT3": 4,
+                "TRANSPORT_MQTT": 5,
+                "TRANSPORT_MULTICAST_UDP": 6,
+                "TRANSPORT_API": 7
+              }
+            }
+          }
+        },
+        "Constants": {
+          "values": {
+            "ZERO": 0,
+            "DATA_PAYLOAD_LEN": 233
+          }
+        },
+        "NodeInfo": {
+          "oneofs": {
+            "_hopsAway": {
+              "oneof": [
+                "hopsAway"
+              ]
+            }
+          },
+          "fields": {
+            "num": {
+              "type": "uint32",
+              "id": 1
+            },
+            "user": {
+              "type": "User",
+              "id": 2
+            },
+            "position": {
+              "type": "Position",
+              "id": 3
+            },
+            "snr": {
+              "type": "float",
+              "id": 4
+            },
+            "lastHeard": {
+              "type": "fixed32",
+              "id": 5,
+              "protoName": "last_heard"
+            },
+            "deviceMetrics": {
+              "type": "DeviceMetrics",
+              "id": 6,
+              "protoName": "device_metrics"
+            },
+            "channel": {
+              "type": "uint32",
+              "id": 7
+            },
+            "viaMqtt": {
+              "type": "bool",
+              "id": 8,
+              "protoName": "via_mqtt"
+            },
+            "hopsAway": {
+              "type": "uint32",
+              "id": 9,
+              "protoName": "hops_away",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "isFavorite": {
+              "type": "bool",
+              "id": 10,
+              "protoName": "is_favorite"
+            },
+            "isIgnored": {
+              "type": "bool",
+              "id": 11,
+              "protoName": "is_ignored"
+            },
+            "isKeyManuallyVerified": {
+              "type": "bool",
+              "id": 12,
+              "protoName": "is_key_manually_verified"
+            },
+            "isMuted": {
+              "type": "bool",
+              "id": 13,
+              "protoName": "is_muted"
+            }
+          }
+        },
+        "CriticalErrorCode": {
+          "values": {
+            "NONE": 0,
+            "TX_WATCHDOG": 1,
+            "SLEEP_ENTER_WAIT": 2,
+            "NO_RADIO": 3,
+            "UNSPECIFIED": 4,
+            "UBLOX_UNIT_FAILED": 5,
+            "NO_AXP192": 6,
+            "INVALID_RADIO_SETTING": 7,
+            "TRANSMIT_FAILED": 8,
+            "BROWNOUT": 9,
+            "SX1262_FAILURE": 10,
+            "RADIO_SPI_BUG": 11,
+            "FLASH_CORRUPTION_RECOVERABLE": 12,
+            "FLASH_CORRUPTION_UNRECOVERABLE": 13
+          }
+        },
+        "FirmwareEdition": {
+          "values": {
+            "VANILLA": 0,
+            "SMART_CITIZEN": 1,
+            "OPEN_SAUCE": 16,
+            "DEFCON": 17,
+            "BURNING_MAN": 18,
+            "HAMVENTION": 19,
+            "DIY_EDITION": 127
+          }
+        },
+        "MyNodeInfo": {
+          "fields": {
+            "myNodeNum": {
+              "type": "uint32",
+              "id": 1,
+              "protoName": "my_node_num"
+            },
+            "rebootCount": {
+              "type": "uint32",
+              "id": 8,
+              "protoName": "reboot_count"
+            },
+            "minAppVersion": {
+              "type": "uint32",
+              "id": 11,
+              "protoName": "min_app_version"
+            },
+            "deviceId": {
+              "type": "bytes",
+              "id": 12,
+              "protoName": "device_id"
+            },
+            "pioEnv": {
+              "type": "string",
+              "id": 13,
+              "protoName": "pio_env"
+            },
+            "firmwareEdition": {
+              "type": "FirmwareEdition",
+              "id": 14,
+              "protoName": "firmware_edition"
+            },
+            "nodedbCount": {
+              "type": "uint32",
+              "id": 15,
+              "protoName": "nodedb_count"
+            }
+          }
+        },
+        "LogRecord": {
+          "fields": {
+            "message": {
+              "type": "string",
+              "id": 1
+            },
+            "time": {
+              "type": "fixed32",
+              "id": 2
+            },
+            "source": {
+              "type": "string",
+              "id": 3
+            },
+            "level": {
+              "type": "Level",
+              "id": 4
+            }
+          },
+          "nested": {
+            "Level": {
+              "values": {
+                "UNSET": 0,
+                "CRITICAL": 50,
+                "ERROR": 40,
+                "WARNING": 30,
+                "INFO": 20,
+                "DEBUG": 10,
+                "TRACE": 5
+              }
+            }
+          }
+        },
+        "QueueStatus": {
+          "fields": {
+            "res": {
+              "type": "int32",
+              "id": 1
+            },
+            "free": {
+              "type": "uint32",
+              "id": 2
+            },
+            "maxlen": {
+              "type": "uint32",
+              "id": 3
+            },
+            "meshPacketId": {
+              "type": "uint32",
+              "id": 4,
+              "protoName": "mesh_packet_id"
+            }
+          }
+        },
+        "FromRadio": {
+          "oneofs": {
+            "payloadVariant": {
+              "oneof": [
+                "packet",
+                "myInfo",
+                "nodeInfo",
+                "config",
+                "logRecord",
+                "configCompleteId",
+                "rebooted",
+                "moduleConfig",
+                "channel",
+                "queueStatus",
+                "xmodemPacket",
+                "metadata",
+                "mqttClientProxyMessage",
+                "fileInfo",
+                "clientNotification",
+                "deviceuiConfig",
+                "lockdownStatus"
+              ]
+            }
+          },
+          "fields": {
+            "id": {
+              "type": "uint32",
+              "id": 1
+            },
+            "packet": {
+              "type": "MeshPacket",
+              "id": 2
+            },
+            "myInfo": {
+              "type": "MyNodeInfo",
+              "id": 3,
+              "protoName": "my_info"
+            },
+            "nodeInfo": {
+              "type": "NodeInfo",
+              "id": 4,
+              "protoName": "node_info"
+            },
+            "config": {
+              "type": "Config",
+              "id": 5
+            },
+            "logRecord": {
+              "type": "LogRecord",
+              "id": 6,
+              "protoName": "log_record"
+            },
+            "configCompleteId": {
+              "type": "uint32",
+              "id": 7,
+              "protoName": "config_complete_id"
+            },
+            "rebooted": {
+              "type": "bool",
+              "id": 8
+            },
+            "moduleConfig": {
+              "type": "ModuleConfig",
+              "id": 9
+            },
+            "channel": {
+              "type": "Channel",
+              "id": 10
+            },
+            "queueStatus": {
+              "type": "QueueStatus",
+              "id": 11
+            },
+            "xmodemPacket": {
+              "type": "XModem",
+              "id": 12
+            },
+            "metadata": {
+              "type": "DeviceMetadata",
+              "id": 13
+            },
+            "mqttClientProxyMessage": {
+              "type": "MqttClientProxyMessage",
+              "id": 14
+            },
+            "fileInfo": {
+              "type": "FileInfo",
+              "id": 15
+            },
+            "clientNotification": {
+              "type": "ClientNotification",
+              "id": 16
+            },
+            "deviceuiConfig": {
+              "type": "DeviceUIConfig",
+              "id": 17
+            },
+            "lockdownStatus": {
+              "type": "LockdownStatus",
+              "id": 18,
+              "protoName": "lockdown_status"
+            }
+          }
+        },
+        "LockdownStatus": {
+          "fields": {
+            "state": {
+              "type": "State",
+              "id": 1
+            },
+            "lockReason": {
+              "type": "string",
+              "id": 2,
+              "protoName": "lock_reason"
+            },
+            "bootsRemaining": {
+              "type": "uint32",
+              "id": 3,
+              "protoName": "boots_remaining"
+            },
+            "validUntilEpoch": {
+              "type": "uint32",
+              "id": 4,
+              "protoName": "valid_until_epoch"
+            },
+            "backoffSeconds": {
+              "type": "uint32",
+              "id": 5,
+              "protoName": "backoff_seconds"
+            }
+          },
+          "nested": {
+            "State": {
+              "values": {
+                "STATE_UNSPECIFIED": 0,
+                "NEEDS_PROVISION": 1,
+                "LOCKED": 2,
+                "UNLOCKED": 3,
+                "UNLOCK_FAILED": 4
+              }
+            }
+          }
+        },
+        "ClientNotification": {
+          "oneofs": {
+            "_replyId": {
+              "oneof": [
+                "replyId"
+              ]
+            },
+            "payloadVariant": {
+              "oneof": [
+                "keyVerificationNumberInform",
+                "keyVerificationNumberRequest",
+                "keyVerificationFinal",
+                "duplicatedPublicKey",
+                "lowEntropyKey"
+              ]
+            }
+          },
+          "fields": {
+            "replyId": {
+              "type": "uint32",
+              "id": 1,
+              "protoName": "reply_id",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "time": {
+              "type": "fixed32",
+              "id": 2
+            },
+            "level": {
+              "type": "LogRecord.Level",
+              "id": 3
+            },
+            "message": {
+              "type": "string",
+              "id": 4
+            },
+            "keyVerificationNumberInform": {
+              "type": "KeyVerificationNumberInform",
+              "id": 11,
+              "protoName": "key_verification_number_inform"
+            },
+            "keyVerificationNumberRequest": {
+              "type": "KeyVerificationNumberRequest",
+              "id": 12,
+              "protoName": "key_verification_number_request"
+            },
+            "keyVerificationFinal": {
+              "type": "KeyVerificationFinal",
+              "id": 13,
+              "protoName": "key_verification_final"
+            },
+            "duplicatedPublicKey": {
+              "type": "DuplicatedPublicKey",
+              "id": 14,
+              "protoName": "duplicated_public_key"
+            },
+            "lowEntropyKey": {
+              "type": "LowEntropyKey",
+              "id": 15,
+              "protoName": "low_entropy_key"
+            }
+          }
+        },
+        "KeyVerificationNumberInform": {
+          "fields": {
+            "nonce": {
+              "type": "uint64",
+              "id": 1
+            },
+            "remoteLongname": {
+              "type": "string",
+              "id": 2,
+              "protoName": "remote_longname"
+            },
+            "securityNumber": {
+              "type": "uint32",
+              "id": 3,
+              "protoName": "security_number"
+            }
+          }
+        },
+        "KeyVerificationNumberRequest": {
+          "fields": {
+            "nonce": {
+              "type": "uint64",
+              "id": 1
+            },
+            "remoteLongname": {
+              "type": "string",
+              "id": 2,
+              "protoName": "remote_longname"
+            }
+          }
+        },
+        "KeyVerificationFinal": {
+          "fields": {
+            "nonce": {
+              "type": "uint64",
+              "id": 1
+            },
+            "remoteLongname": {
+              "type": "string",
+              "id": 2,
+              "protoName": "remote_longname"
+            },
+            "isSender": {
+              "type": "bool",
+              "id": 3
+            },
+            "verificationCharacters": {
+              "type": "string",
+              "id": 4,
+              "protoName": "verification_characters"
+            }
+          }
+        },
+        "DuplicatedPublicKey": {
+          "fields": {}
+        },
+        "LowEntropyKey": {
+          "fields": {}
+        },
+        "FileInfo": {
+          "fields": {
+            "fileName": {
+              "type": "string",
+              "id": 1,
+              "protoName": "file_name"
+            },
+            "sizeBytes": {
+              "type": "uint32",
+              "id": 2,
+              "protoName": "size_bytes"
+            }
+          }
+        },
+        "ToRadio": {
+          "oneofs": {
+            "payloadVariant": {
+              "oneof": [
+                "packet",
+                "wantConfigId",
+                "disconnect",
+                "xmodemPacket",
+                "mqttClientProxyMessage",
+                "heartbeat"
+              ]
+            }
+          },
+          "fields": {
+            "packet": {
+              "type": "MeshPacket",
+              "id": 1
+            },
+            "wantConfigId": {
+              "type": "uint32",
+              "id": 3,
+              "protoName": "want_config_id"
+            },
+            "disconnect": {
+              "type": "bool",
+              "id": 4
+            },
+            "xmodemPacket": {
+              "type": "XModem",
+              "id": 5
+            },
+            "mqttClientProxyMessage": {
+              "type": "MqttClientProxyMessage",
+              "id": 6
+            },
+            "heartbeat": {
+              "type": "Heartbeat",
+              "id": 7
+            }
+          }
+        },
+        "Compressed": {
+          "fields": {
+            "portnum": {
+              "type": "PortNum",
+              "id": 1
+            },
+            "data": {
+              "type": "bytes",
+              "id": 2
+            }
+          }
+        },
+        "NeighborInfo": {
+          "fields": {
+            "nodeId": {
+              "type": "uint32",
+              "id": 1,
+              "protoName": "node_id"
+            },
+            "lastSentById": {
+              "type": "uint32",
+              "id": 2,
+              "protoName": "last_sent_by_id"
+            },
+            "nodeBroadcastIntervalSecs": {
+              "type": "uint32",
+              "id": 3,
+              "protoName": "node_broadcast_interval_secs"
+            },
+            "neighbors": {
+              "rule": "repeated",
+              "type": "Neighbor",
+              "id": 4
+            }
+          }
+        },
+        "Neighbor": {
+          "fields": {
+            "nodeId": {
+              "type": "uint32",
+              "id": 1,
+              "protoName": "node_id"
+            },
+            "snr": {
+              "type": "float",
+              "id": 2
+            },
+            "lastRxTime": {
+              "type": "fixed32",
+              "id": 3,
+              "protoName": "last_rx_time"
+            },
+            "nodeBroadcastIntervalSecs": {
+              "type": "uint32",
+              "id": 4,
+              "protoName": "node_broadcast_interval_secs"
+            }
+          }
+        },
+        "DeviceMetadata": {
+          "fields": {
+            "firmwareVersion": {
+              "type": "string",
+              "id": 1,
+              "protoName": "firmware_version"
+            },
+            "deviceStateVersion": {
+              "type": "uint32",
+              "id": 2,
+              "protoName": "device_state_version"
+            },
+            "canShutdown": {
+              "type": "bool",
+              "id": 3
+            },
+            "hasWifi": {
+              "type": "bool",
+              "id": 4
+            },
+            "hasBluetooth": {
+              "type": "bool",
+              "id": 5
+            },
+            "hasEthernet": {
+              "type": "bool",
+              "id": 6
+            },
+            "role": {
+              "type": "Config.DeviceConfig.Role",
+              "id": 7
+            },
+            "positionFlags": {
+              "type": "uint32",
+              "id": 8,
+              "protoName": "position_flags"
+            },
+            "hwModel": {
+              "type": "HardwareModel",
+              "id": 9,
+              "protoName": "hw_model"
+            },
+            "hasRemoteHardware": {
+              "type": "bool",
+              "id": 10
+            },
+            "hasPKC": {
+              "type": "bool",
+              "id": 11
+            },
+            "excludedModules": {
+              "type": "uint32",
+              "id": 12,
+              "protoName": "excluded_modules"
+            }
+          }
+        },
+        "ExcludedModules": {
+          "values": {
+            "EXCLUDED_NONE": 0,
+            "MQTT_CONFIG": 1,
+            "SERIAL_CONFIG": 2,
+            "EXTNOTIF_CONFIG": 4,
+            "STOREFORWARD_CONFIG": 8,
+            "RANGETEST_CONFIG": 16,
+            "TELEMETRY_CONFIG": 32,
+            "CANNEDMSG_CONFIG": 64,
+            "AUDIO_CONFIG": 128,
+            "REMOTEHARDWARE_CONFIG": 256,
+            "NEIGHBORINFO_CONFIG": 512,
+            "AMBIENTLIGHTING_CONFIG": 1024,
+            "DETECTIONSENSOR_CONFIG": 2048,
+            "PAXCOUNTER_CONFIG": 4096,
+            "BLUETOOTH_CONFIG": 8192,
+            "NETWORK_CONFIG": 16384
+          }
+        },
+        "Heartbeat": {
+          "fields": {
+            "nonce": {
+              "type": "uint32",
+              "id": 1
+            }
+          }
+        },
+        "NodeRemoteHardwarePin": {
+          "fields": {
+            "nodeNum": {
+              "type": "uint32",
+              "id": 1,
+              "protoName": "node_num"
+            },
+            "pin": {
+              "type": "RemoteHardwarePin",
+              "id": 2
+            }
+          }
+        },
+        "ChunkedPayload": {
+          "fields": {
+            "payloadId": {
+              "type": "uint32",
+              "id": 1,
+              "protoName": "payload_id"
+            },
+            "chunkCount": {
+              "type": "uint32",
+              "id": 2,
+              "protoName": "chunk_count"
+            },
+            "chunkIndex": {
+              "type": "uint32",
+              "id": 3,
+              "protoName": "chunk_index"
+            },
+            "payloadChunk": {
+              "type": "bytes",
+              "id": 4,
+              "protoName": "payload_chunk"
+            }
+          }
+        },
+        "resend_chunks": {
+          "fields": {
+            "chunks": {
+              "rule": "repeated",
+              "type": "uint32",
+              "id": 1
+            }
+          }
+        },
+        "ChunkedPayloadResponse": {
+          "oneofs": {
+            "payloadVariant": {
+              "oneof": [
+                "requestTransfer",
+                "acceptTransfer",
+                "resendChunks"
+              ]
+            }
+          },
+          "fields": {
+            "payloadId": {
+              "type": "uint32",
+              "id": 1,
+              "protoName": "payload_id"
+            },
+            "requestTransfer": {
+              "type": "bool",
+              "id": 2,
+              "protoName": "request_transfer"
+            },
+            "acceptTransfer": {
+              "type": "bool",
+              "id": 3,
+              "protoName": "accept_transfer"
+            },
+            "resendChunks": {
+              "type": "resend_chunks",
+              "id": 4,
+              "protoName": "resend_chunks"
+            }
+          }
+        },
+        "ChannelSettings": {
+          "fields": {
+            "channelNum": {
+              "type": "uint32",
+              "id": 1,
+              "protoName": "channel_num",
+              "options": {
+                "deprecated": true
+              }
+            },
+            "psk": {
+              "type": "bytes",
+              "id": 2
+            },
+            "name": {
+              "type": "string",
+              "id": 3
+            },
+            "id": {
+              "type": "fixed32",
+              "id": 4
+            },
+            "uplinkEnabled": {
+              "type": "bool",
+              "id": 5,
+              "protoName": "uplink_enabled"
+            },
+            "downlinkEnabled": {
+              "type": "bool",
+              "id": 6,
+              "protoName": "downlink_enabled"
+            },
+            "moduleSettings": {
+              "type": "ModuleSettings",
+              "id": 7,
+              "protoName": "module_settings"
+            }
+          }
+        },
+        "ModuleSettings": {
+          "fields": {
+            "positionPrecision": {
+              "type": "uint32",
+              "id": 1,
+              "protoName": "position_precision"
+            },
+            "isMuted": {
+              "type": "bool",
+              "id": 2,
+              "protoName": "is_muted"
+            }
+          }
+        },
+        "Channel": {
+          "fields": {
+            "index": {
+              "type": "int32",
+              "id": 1
+            },
+            "settings": {
+              "type": "ChannelSettings",
+              "id": 2
+            },
+            "role": {
+              "type": "Role",
+              "id": 3
+            }
+          },
+          "nested": {
+            "Role": {
+              "values": {
+                "DISABLED": 0,
+                "PRIMARY": 1,
+                "SECONDARY": 2
+              }
+            }
+          }
+        },
+        "ModuleConfig": {
+          "oneofs": {
+            "payloadVariant": {
+              "oneof": [
+                "mqtt",
+                "serial",
+                "externalNotification",
+                "storeForward",
+                "rangeTest",
+                "telemetry",
+                "cannedMessage",
+                "audio",
+                "remoteHardware",
+                "neighborInfo",
+                "ambientLighting",
+                "detectionSensor",
+                "paxcounter",
+                "statusmessage",
+                "trafficManagement",
+                "tak"
+              ]
+            }
+          },
+          "fields": {
+            "mqtt": {
+              "type": "MQTTConfig",
+              "id": 1
+            },
+            "serial": {
+              "type": "SerialConfig",
+              "id": 2
+            },
+            "externalNotification": {
+              "type": "ExternalNotificationConfig",
+              "id": 3,
+              "protoName": "external_notification"
+            },
+            "storeForward": {
+              "type": "StoreForwardConfig",
+              "id": 4,
+              "protoName": "store_forward"
+            },
+            "rangeTest": {
+              "type": "RangeTestConfig",
+              "id": 5,
+              "protoName": "range_test"
+            },
+            "telemetry": {
+              "type": "TelemetryConfig",
+              "id": 6
+            },
+            "cannedMessage": {
+              "type": "CannedMessageConfig",
+              "id": 7,
+              "protoName": "canned_message"
+            },
+            "audio": {
+              "type": "AudioConfig",
+              "id": 8
+            },
+            "remoteHardware": {
+              "type": "RemoteHardwareConfig",
+              "id": 9,
+              "protoName": "remote_hardware"
+            },
+            "neighborInfo": {
+              "type": "NeighborInfoConfig",
+              "id": 10,
+              "protoName": "neighbor_info"
+            },
+            "ambientLighting": {
+              "type": "AmbientLightingConfig",
+              "id": 11,
+              "protoName": "ambient_lighting"
+            },
+            "detectionSensor": {
+              "type": "DetectionSensorConfig",
+              "id": 12,
+              "protoName": "detection_sensor"
+            },
+            "paxcounter": {
+              "type": "PaxcounterConfig",
+              "id": 13
+            },
+            "statusmessage": {
+              "type": "StatusMessageConfig",
+              "id": 14
+            },
+            "trafficManagement": {
+              "type": "TrafficManagementConfig",
+              "id": 15,
+              "protoName": "traffic_management"
+            },
+            "tak": {
+              "type": "TAKConfig",
+              "id": 16
+            }
+          },
+          "nested": {
+            "MQTTConfig": {
+              "fields": {
+                "enabled": {
+                  "type": "bool",
+                  "id": 1
+                },
+                "address": {
+                  "type": "string",
+                  "id": 2
+                },
+                "username": {
+                  "type": "string",
+                  "id": 3
+                },
+                "password": {
+                  "type": "string",
+                  "id": 4
+                },
+                "encryptionEnabled": {
+                  "type": "bool",
+                  "id": 5,
+                  "protoName": "encryption_enabled"
+                },
+                "jsonEnabled": {
+                  "type": "bool",
+                  "id": 6,
+                  "protoName": "json_enabled",
+                  "options": {
+                    "deprecated": true
+                  }
+                },
+                "tlsEnabled": {
+                  "type": "bool",
+                  "id": 7,
+                  "protoName": "tls_enabled"
+                },
+                "root": {
+                  "type": "string",
+                  "id": 8
+                },
+                "proxyToClientEnabled": {
+                  "type": "bool",
+                  "id": 9,
+                  "protoName": "proxy_to_client_enabled"
+                },
+                "mapReportingEnabled": {
+                  "type": "bool",
+                  "id": 10,
+                  "protoName": "map_reporting_enabled"
+                },
+                "mapReportSettings": {
+                  "type": "MapReportSettings",
+                  "id": 11,
+                  "protoName": "map_report_settings"
+                }
+              }
+            },
+            "MapReportSettings": {
+              "fields": {
+                "publishIntervalSecs": {
+                  "type": "uint32",
+                  "id": 1,
+                  "protoName": "publish_interval_secs"
+                },
+                "positionPrecision": {
+                  "type": "uint32",
+                  "id": 2,
+                  "protoName": "position_precision"
+                },
+                "shouldReportLocation": {
+                  "type": "bool",
+                  "id": 3,
+                  "protoName": "should_report_location"
+                }
+              }
+            },
+            "RemoteHardwareConfig": {
+              "fields": {
+                "enabled": {
+                  "type": "bool",
+                  "id": 1
+                },
+                "allowUndefinedPinAccess": {
+                  "type": "bool",
+                  "id": 2,
+                  "protoName": "allow_undefined_pin_access"
+                },
+                "availablePins": {
+                  "rule": "repeated",
+                  "type": "RemoteHardwarePin",
+                  "id": 3,
+                  "protoName": "available_pins"
+                }
+              }
+            },
+            "NeighborInfoConfig": {
+              "fields": {
+                "enabled": {
+                  "type": "bool",
+                  "id": 1
+                },
+                "updateInterval": {
+                  "type": "uint32",
+                  "id": 2,
+                  "protoName": "update_interval"
+                },
+                "transmitOverLora": {
+                  "type": "bool",
+                  "id": 3,
+                  "protoName": "transmit_over_lora"
+                }
+              }
+            },
+            "DetectionSensorConfig": {
+              "fields": {
+                "enabled": {
+                  "type": "bool",
+                  "id": 1
+                },
+                "minimumBroadcastSecs": {
+                  "type": "uint32",
+                  "id": 2,
+                  "protoName": "minimum_broadcast_secs"
+                },
+                "stateBroadcastSecs": {
+                  "type": "uint32",
+                  "id": 3,
+                  "protoName": "state_broadcast_secs"
+                },
+                "sendBell": {
+                  "type": "bool",
+                  "id": 4,
+                  "protoName": "send_bell"
+                },
+                "name": {
+                  "type": "string",
+                  "id": 5
+                },
+                "monitorPin": {
+                  "type": "uint32",
+                  "id": 6,
+                  "protoName": "monitor_pin"
+                },
+                "detectionTriggerType": {
+                  "type": "TriggerType",
+                  "id": 7,
+                  "protoName": "detection_trigger_type"
+                },
+                "usePullup": {
+                  "type": "bool",
+                  "id": 8,
+                  "protoName": "use_pullup"
+                }
+              },
+              "nested": {
+                "TriggerType": {
+                  "values": {
+                    "LOGIC_LOW": 0,
+                    "LOGIC_HIGH": 1,
+                    "FALLING_EDGE": 2,
+                    "RISING_EDGE": 3,
+                    "EITHER_EDGE_ACTIVE_LOW": 4,
+                    "EITHER_EDGE_ACTIVE_HIGH": 5
+                  }
+                }
+              }
+            },
+            "AudioConfig": {
+              "fields": {
+                "codec2Enabled": {
+                  "type": "bool",
+                  "id": 1,
+                  "protoName": "codec2_enabled"
+                },
+                "pttPin": {
+                  "type": "uint32",
+                  "id": 2,
+                  "protoName": "ptt_pin"
+                },
+                "bitrate": {
+                  "type": "Audio_Baud",
+                  "id": 3
+                },
+                "i2sWs": {
+                  "type": "uint32",
+                  "id": 4,
+                  "protoName": "i2s_ws"
+                },
+                "i2sSd": {
+                  "type": "uint32",
+                  "id": 5,
+                  "protoName": "i2s_sd"
+                },
+                "i2sDin": {
+                  "type": "uint32",
+                  "id": 6,
+                  "protoName": "i2s_din"
+                },
+                "i2sSck": {
+                  "type": "uint32",
+                  "id": 7,
+                  "protoName": "i2s_sck"
+                }
+              },
+              "nested": {
+                "Audio_Baud": {
+                  "values": {
+                    "CODEC2_DEFAULT": 0,
+                    "CODEC2_3200": 1,
+                    "CODEC2_2400": 2,
+                    "CODEC2_1600": 3,
+                    "CODEC2_1400": 4,
+                    "CODEC2_1300": 5,
+                    "CODEC2_1200": 6,
+                    "CODEC2_700": 7,
+                    "CODEC2_700B": 8
+                  }
+                }
+              }
+            },
+            "PaxcounterConfig": {
+              "fields": {
+                "enabled": {
+                  "type": "bool",
+                  "id": 1
+                },
+                "paxcounterUpdateInterval": {
+                  "type": "uint32",
+                  "id": 2,
+                  "protoName": "paxcounter_update_interval"
+                },
+                "wifiThreshold": {
+                  "type": "int32",
+                  "id": 3,
+                  "protoName": "wifi_threshold"
+                },
+                "bleThreshold": {
+                  "type": "int32",
+                  "id": 4,
+                  "protoName": "ble_threshold"
+                }
+              }
+            },
+            "TrafficManagementConfig": {
+              "fields": {
+                "enabled": {
+                  "type": "bool",
+                  "id": 1
+                },
+                "positionDedupEnabled": {
+                  "type": "bool",
+                  "id": 2,
+                  "protoName": "position_dedup_enabled"
+                },
+                "positionPrecisionBits": {
+                  "type": "uint32",
+                  "id": 3,
+                  "protoName": "position_precision_bits"
+                },
+                "positionMinIntervalSecs": {
+                  "type": "uint32",
+                  "id": 4,
+                  "protoName": "position_min_interval_secs"
+                },
+                "nodeinfoDirectResponse": {
+                  "type": "bool",
+                  "id": 5,
+                  "protoName": "nodeinfo_direct_response"
+                },
+                "nodeinfoDirectResponseMaxHops": {
+                  "type": "uint32",
+                  "id": 6,
+                  "protoName": "nodeinfo_direct_response_max_hops"
+                },
+                "rateLimitEnabled": {
+                  "type": "bool",
+                  "id": 7,
+                  "protoName": "rate_limit_enabled"
+                },
+                "rateLimitWindowSecs": {
+                  "type": "uint32",
+                  "id": 8,
+                  "protoName": "rate_limit_window_secs"
+                },
+                "rateLimitMaxPackets": {
+                  "type": "uint32",
+                  "id": 9,
+                  "protoName": "rate_limit_max_packets"
+                },
+                "dropUnknownEnabled": {
+                  "type": "bool",
+                  "id": 10,
+                  "protoName": "drop_unknown_enabled"
+                },
+                "unknownPacketThreshold": {
+                  "type": "uint32",
+                  "id": 11,
+                  "protoName": "unknown_packet_threshold"
+                },
+                "exhaustHopTelemetry": {
+                  "type": "bool",
+                  "id": 12,
+                  "protoName": "exhaust_hop_telemetry"
+                },
+                "exhaustHopPosition": {
+                  "type": "bool",
+                  "id": 13,
+                  "protoName": "exhaust_hop_position"
+                },
+                "routerPreserveHops": {
+                  "type": "bool",
+                  "id": 14,
+                  "protoName": "router_preserve_hops"
+                }
+              }
+            },
+            "SerialConfig": {
+              "fields": {
+                "enabled": {
+                  "type": "bool",
+                  "id": 1
+                },
+                "echo": {
+                  "type": "bool",
+                  "id": 2
+                },
+                "rxd": {
+                  "type": "uint32",
+                  "id": 3
+                },
+                "txd": {
+                  "type": "uint32",
+                  "id": 4
+                },
+                "baud": {
+                  "type": "Serial_Baud",
+                  "id": 5
+                },
+                "timeout": {
+                  "type": "uint32",
+                  "id": 6
+                },
+                "mode": {
+                  "type": "Serial_Mode",
+                  "id": 7
+                },
+                "overrideConsoleSerialPort": {
+                  "type": "bool",
+                  "id": 8,
+                  "protoName": "override_console_serial_port"
+                }
+              },
+              "nested": {
+                "Serial_Baud": {
+                  "values": {
+                    "BAUD_DEFAULT": 0,
+                    "BAUD_110": 1,
+                    "BAUD_300": 2,
+                    "BAUD_600": 3,
+                    "BAUD_1200": 4,
+                    "BAUD_2400": 5,
+                    "BAUD_4800": 6,
+                    "BAUD_9600": 7,
+                    "BAUD_19200": 8,
+                    "BAUD_38400": 9,
+                    "BAUD_57600": 10,
+                    "BAUD_115200": 11,
+                    "BAUD_230400": 12,
+                    "BAUD_460800": 13,
+                    "BAUD_576000": 14,
+                    "BAUD_921600": 15
+                  }
+                },
+                "Serial_Mode": {
+                  "values": {
+                    "DEFAULT": 0,
+                    "SIMPLE": 1,
+                    "PROTO": 2,
+                    "TEXTMSG": 3,
+                    "NMEA": 4,
+                    "CALTOPO": 5,
+                    "WS85": 6,
+                    "VE_DIRECT": 7,
+                    "MS_CONFIG": 8,
+                    "LOG": 9,
+                    "LOGTEXT": 10
+                  }
+                }
+              }
+            },
+            "ExternalNotificationConfig": {
+              "fields": {
+                "enabled": {
+                  "type": "bool",
+                  "id": 1
+                },
+                "outputMs": {
+                  "type": "uint32",
+                  "id": 2,
+                  "protoName": "output_ms"
+                },
+                "output": {
+                  "type": "uint32",
+                  "id": 3
+                },
+                "outputVibra": {
+                  "type": "uint32",
+                  "id": 8,
+                  "protoName": "output_vibra"
+                },
+                "outputBuzzer": {
+                  "type": "uint32",
+                  "id": 9,
+                  "protoName": "output_buzzer"
+                },
+                "active": {
+                  "type": "bool",
+                  "id": 4
+                },
+                "alertMessage": {
+                  "type": "bool",
+                  "id": 5,
+                  "protoName": "alert_message"
+                },
+                "alertMessageVibra": {
+                  "type": "bool",
+                  "id": 10,
+                  "protoName": "alert_message_vibra"
+                },
+                "alertMessageBuzzer": {
+                  "type": "bool",
+                  "id": 11,
+                  "protoName": "alert_message_buzzer"
+                },
+                "alertBell": {
+                  "type": "bool",
+                  "id": 6,
+                  "protoName": "alert_bell"
+                },
+                "alertBellVibra": {
+                  "type": "bool",
+                  "id": 12,
+                  "protoName": "alert_bell_vibra"
+                },
+                "alertBellBuzzer": {
+                  "type": "bool",
+                  "id": 13,
+                  "protoName": "alert_bell_buzzer"
+                },
+                "usePwm": {
+                  "type": "bool",
+                  "id": 7,
+                  "protoName": "use_pwm"
+                },
+                "nagTimeout": {
+                  "type": "uint32",
+                  "id": 14,
+                  "protoName": "nag_timeout"
+                },
+                "useI2sAsBuzzer": {
+                  "type": "bool",
+                  "id": 15,
+                  "protoName": "use_i2s_as_buzzer"
+                }
+              }
+            },
+            "StoreForwardConfig": {
+              "fields": {
+                "enabled": {
+                  "type": "bool",
+                  "id": 1
+                },
+                "heartbeat": {
+                  "type": "bool",
+                  "id": 2
+                },
+                "records": {
+                  "type": "uint32",
+                  "id": 3
+                },
+                "historyReturnMax": {
+                  "type": "uint32",
+                  "id": 4,
+                  "protoName": "history_return_max"
+                },
+                "historyReturnWindow": {
+                  "type": "uint32",
+                  "id": 5,
+                  "protoName": "history_return_window"
+                },
+                "isServer": {
+                  "type": "bool",
+                  "id": 6,
+                  "protoName": "is_server"
+                }
+              }
+            },
+            "RangeTestConfig": {
+              "fields": {
+                "enabled": {
+                  "type": "bool",
+                  "id": 1
+                },
+                "sender": {
+                  "type": "uint32",
+                  "id": 2
+                },
+                "save": {
+                  "type": "bool",
+                  "id": 3
+                },
+                "clearOnReboot": {
+                  "type": "bool",
+                  "id": 4,
+                  "protoName": "clear_on_reboot"
+                }
+              }
+            },
+            "TelemetryConfig": {
+              "fields": {
+                "deviceUpdateInterval": {
+                  "type": "uint32",
+                  "id": 1,
+                  "protoName": "device_update_interval"
+                },
+                "environmentUpdateInterval": {
+                  "type": "uint32",
+                  "id": 2,
+                  "protoName": "environment_update_interval"
+                },
+                "environmentMeasurementEnabled": {
+                  "type": "bool",
+                  "id": 3,
+                  "protoName": "environment_measurement_enabled"
+                },
+                "environmentScreenEnabled": {
+                  "type": "bool",
+                  "id": 4,
+                  "protoName": "environment_screen_enabled"
+                },
+                "environmentDisplayFahrenheit": {
+                  "type": "bool",
+                  "id": 5,
+                  "protoName": "environment_display_fahrenheit"
+                },
+                "airQualityEnabled": {
+                  "type": "bool",
+                  "id": 6,
+                  "protoName": "air_quality_enabled"
+                },
+                "airQualityInterval": {
+                  "type": "uint32",
+                  "id": 7,
+                  "protoName": "air_quality_interval"
+                },
+                "powerMeasurementEnabled": {
+                  "type": "bool",
+                  "id": 8,
+                  "protoName": "power_measurement_enabled"
+                },
+                "powerUpdateInterval": {
+                  "type": "uint32",
+                  "id": 9,
+                  "protoName": "power_update_interval"
+                },
+                "powerScreenEnabled": {
+                  "type": "bool",
+                  "id": 10,
+                  "protoName": "power_screen_enabled"
+                },
+                "healthMeasurementEnabled": {
+                  "type": "bool",
+                  "id": 11,
+                  "protoName": "health_measurement_enabled"
+                },
+                "healthUpdateInterval": {
+                  "type": "uint32",
+                  "id": 12,
+                  "protoName": "health_update_interval"
+                },
+                "healthScreenEnabled": {
+                  "type": "bool",
+                  "id": 13,
+                  "protoName": "health_screen_enabled"
+                },
+                "deviceTelemetryEnabled": {
+                  "type": "bool",
+                  "id": 14,
+                  "protoName": "device_telemetry_enabled"
+                },
+                "airQualityScreenEnabled": {
+                  "type": "bool",
+                  "id": 15,
+                  "protoName": "air_quality_screen_enabled"
+                }
+              }
+            },
+            "CannedMessageConfig": {
+              "fields": {
+                "rotary1Enabled": {
+                  "type": "bool",
+                  "id": 1,
+                  "protoName": "rotary1_enabled"
+                },
+                "inputbrokerPinA": {
+                  "type": "uint32",
+                  "id": 2,
+                  "protoName": "inputbroker_pin_a"
+                },
+                "inputbrokerPinB": {
+                  "type": "uint32",
+                  "id": 3,
+                  "protoName": "inputbroker_pin_b"
+                },
+                "inputbrokerPinPress": {
+                  "type": "uint32",
+                  "id": 4,
+                  "protoName": "inputbroker_pin_press"
+                },
+                "inputbrokerEventCw": {
+                  "type": "InputEventChar",
+                  "id": 5,
+                  "protoName": "inputbroker_event_cw"
+                },
+                "inputbrokerEventCcw": {
+                  "type": "InputEventChar",
+                  "id": 6,
+                  "protoName": "inputbroker_event_ccw"
+                },
+                "inputbrokerEventPress": {
+                  "type": "InputEventChar",
+                  "id": 7,
+                  "protoName": "inputbroker_event_press"
+                },
+                "updown1Enabled": {
+                  "type": "bool",
+                  "id": 8,
+                  "protoName": "updown1_enabled"
+                },
+                "enabled": {
+                  "type": "bool",
+                  "id": 9,
+                  "options": {
+                    "deprecated": true
+                  }
+                },
+                "allowInputSource": {
+                  "type": "string",
+                  "id": 10,
+                  "protoName": "allow_input_source",
+                  "options": {
+                    "deprecated": true
+                  }
+                },
+                "sendBell": {
+                  "type": "bool",
+                  "id": 11,
+                  "protoName": "send_bell"
+                }
+              },
+              "nested": {
+                "InputEventChar": {
+                  "values": {
+                    "NONE": 0,
+                    "UP": 17,
+                    "DOWN": 18,
+                    "LEFT": 19,
+                    "RIGHT": 20,
+                    "SELECT": 10,
+                    "BACK": 27,
+                    "CANCEL": 24
+                  }
+                }
+              }
+            },
+            "AmbientLightingConfig": {
+              "fields": {
+                "ledState": {
+                  "type": "bool",
+                  "id": 1,
+                  "protoName": "led_state"
+                },
+                "current": {
+                  "type": "uint32",
+                  "id": 2
+                },
+                "red": {
+                  "type": "uint32",
+                  "id": 3
+                },
+                "green": {
+                  "type": "uint32",
+                  "id": 4
+                },
+                "blue": {
+                  "type": "uint32",
+                  "id": 5
+                }
+              }
+            },
+            "StatusMessageConfig": {
+              "fields": {
+                "nodeStatus": {
+                  "type": "string",
+                  "id": 1,
+                  "protoName": "node_status"
+                }
+              }
+            },
+            "TAKConfig": {
+              "fields": {
+                "team": {
+                  "type": "Team",
+                  "id": 1
+                },
+                "role": {
+                  "type": "MemberRole",
+                  "id": 2
+                }
+              }
+            }
+          }
+        },
+        "RemoteHardwarePin": {
+          "fields": {
+            "gpioPin": {
+              "type": "uint32",
+              "id": 1,
+              "protoName": "gpio_pin"
+            },
+            "name": {
+              "type": "string",
+              "id": 2
+            },
+            "type": {
+              "type": "RemoteHardwarePinType",
+              "id": 3
+            }
+          }
+        },
+        "RemoteHardwarePinType": {
+          "values": {
+            "UNKNOWN": 0,
+            "DIGITAL_READ": 1,
+            "DIGITAL_WRITE": 2
+          }
+        },
+        "TAKPacket": {
+          "oneofs": {
+            "payloadVariant": {
+              "oneof": [
+                "pli",
+                "chat",
+                "detail"
+              ]
+            }
+          },
+          "fields": {
+            "isCompressed": {
+              "type": "bool",
+              "id": 1,
+              "protoName": "is_compressed"
+            },
+            "contact": {
+              "type": "Contact",
+              "id": 2
+            },
+            "group": {
+              "type": "Group",
+              "id": 3
+            },
+            "status": {
+              "type": "Status",
+              "id": 4
+            },
+            "pli": {
+              "type": "PLI",
+              "id": 5
+            },
+            "chat": {
+              "type": "GeoChat",
+              "id": 6
+            },
+            "detail": {
+              "type": "bytes",
+              "id": 7
+            }
+          }
+        },
+        "GeoChat": {
+          "oneofs": {
+            "_to": {
+              "oneof": [
+                "to"
+              ]
+            },
+            "_toCallsign": {
+              "oneof": [
+                "toCallsign"
+              ]
+            },
+            "_lang": {
+              "oneof": [
+                "lang"
+              ]
+            },
+            "_roomId": {
+              "oneof": [
+                "roomId"
+              ]
+            },
+            "_voiceProfileId": {
+              "oneof": [
+                "voiceProfileId"
+              ]
+            }
+          },
+          "fields": {
+            "message": {
+              "type": "string",
+              "id": 1
+            },
+            "to": {
+              "type": "string",
+              "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "toCallsign": {
+              "type": "string",
+              "id": 3,
+              "protoName": "to_callsign",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "receiptForUid": {
+              "type": "string",
+              "id": 4,
+              "protoName": "receipt_for_uid"
+            },
+            "receiptType": {
+              "type": "ReceiptType",
+              "id": 5,
+              "protoName": "receipt_type"
+            },
+            "lang": {
+              "type": "string",
+              "id": 6,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "roomId": {
+              "type": "string",
+              "id": 7,
+              "protoName": "room_id",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "voiceProfileId": {
+              "type": "string",
+              "id": 8,
+              "protoName": "voice_profile_id",
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          },
+          "nested": {
+            "ReceiptType": {
+              "values": {
+                "ReceiptType_None": 0,
+                "ReceiptType_Delivered": 1,
+                "ReceiptType_Read": 2
+              }
+            }
+          }
+        },
+        "Group": {
+          "fields": {
+            "role": {
+              "type": "MemberRole",
+              "id": 1
+            },
+            "team": {
+              "type": "Team",
+              "id": 2
+            }
+          }
+        },
+        "Team": {
+          "values": {
+            "Unspecifed_Color": 0,
+            "White": 1,
+            "Yellow": 2,
+            "Orange": 3,
+            "Magenta": 4,
+            "Red": 5,
+            "Maroon": 6,
+            "Purple": 7,
+            "Dark_Blue": 8,
+            "Blue": 9,
+            "Cyan": 10,
+            "Teal": 11,
+            "Green": 12,
+            "Dark_Green": 13,
+            "Brown": 14
+          }
+        },
+        "MemberRole": {
+          "values": {
+            "Unspecifed": 0,
+            "TeamMember": 1,
+            "TeamLead": 2,
+            "HQ": 3,
+            "Sniper": 4,
+            "Medic": 5,
+            "ForwardObserver": 6,
+            "RTO": 7,
+            "K9": 8
+          }
+        },
+        "Status": {
+          "fields": {
+            "battery": {
+              "type": "uint32",
+              "id": 1
+            }
+          }
+        },
+        "Contact": {
+          "fields": {
+            "callsign": {
+              "type": "string",
+              "id": 1
+            },
+            "deviceCallsign": {
+              "type": "string",
+              "id": 2,
+              "protoName": "device_callsign"
+            }
+          }
+        },
+        "PLI": {
+          "fields": {
+            "latitudeI": {
+              "type": "sfixed32",
+              "id": 1,
+              "protoName": "latitude_i"
+            },
+            "longitudeI": {
+              "type": "sfixed32",
+              "id": 2,
+              "protoName": "longitude_i"
+            },
+            "altitude": {
+              "type": "int32",
+              "id": 3
+            },
+            "speed": {
+              "type": "uint32",
+              "id": 4
+            },
+            "course": {
+              "type": "uint32",
+              "id": 5
+            }
+          }
+        },
+        "CotHow": {
+          "values": {
+            "CotHow_Unspecified": 0,
+            "CotHow_h_e": 1,
+            "CotHow_m_g": 2,
+            "CotHow_h_g_i_g_o": 3,
+            "CotHow_m_r": 4,
+            "CotHow_m_f": 5,
+            "CotHow_m_p": 6,
+            "CotHow_m_s": 7
+          }
+        },
+        "CotType": {
+          "values": {
+            "CotType_Other": 0,
+            "CotType_a_f_G_U_C": 1,
+            "CotType_a_f_G_U_C_I": 2,
+            "CotType_a_n_A_C_F": 3,
+            "CotType_a_n_A_C_H": 4,
+            "CotType_a_n_A_C": 5,
+            "CotType_a_f_A_M_H": 6,
+            "CotType_a_f_A_M": 7,
+            "CotType_a_f_A_M_F_F": 8,
+            "CotType_a_f_A_M_H_A": 9,
+            "CotType_a_f_A_M_H_U_M": 10,
+            "CotType_a_h_A_M_F_F": 11,
+            "CotType_a_h_A_M_H_A": 12,
+            "CotType_a_u_A_C": 13,
+            "CotType_t_x_d_d": 14,
+            "CotType_a_f_G_E_S_E": 15,
+            "CotType_a_f_G_E_V_C": 16,
+            "CotType_a_f_S": 17,
+            "CotType_a_f_A_M_F": 18,
+            "CotType_a_f_A_M_F_C_H": 19,
+            "CotType_a_f_A_M_F_U_L": 20,
+            "CotType_a_f_A_M_F_L": 21,
+            "CotType_a_f_A_M_F_P": 22,
+            "CotType_a_f_A_C_H": 23,
+            "CotType_a_n_A_M_F_Q": 24,
+            "CotType_b_t_f": 25,
+            "CotType_b_r_f_h_c": 26,
+            "CotType_b_a_o_pan": 27,
+            "CotType_b_a_o_opn": 28,
+            "CotType_b_a_o_can": 29,
+            "CotType_b_a_o_tbl": 30,
+            "CotType_b_a_g": 31,
+            "CotType_a_f_G": 32,
+            "CotType_a_f_G_U": 33,
+            "CotType_a_h_G": 34,
+            "CotType_a_u_G": 35,
+            "CotType_a_n_G": 36,
+            "CotType_b_m_r": 37,
+            "CotType_b_m_p_w": 38,
+            "CotType_b_m_p_s_p_i": 39,
+            "CotType_u_d_f": 40,
+            "CotType_u_d_r": 41,
+            "CotType_u_d_c_c": 42,
+            "CotType_u_rb_a": 43,
+            "CotType_a_h_A": 44,
+            "CotType_a_u_A": 45,
+            "CotType_a_f_A_M_H_Q": 46,
+            "CotType_a_f_A_C_F": 47,
+            "CotType_a_f_A_C": 48,
+            "CotType_a_f_A_C_L": 49,
+            "CotType_a_f_A": 50,
+            "CotType_a_f_A_M_H_C": 51,
+            "CotType_a_n_A_M_F_F": 52,
+            "CotType_a_u_A_C_F": 53,
+            "CotType_a_f_G_U_C_F_T_A": 54,
+            "CotType_a_f_G_U_C_V_S": 55,
+            "CotType_a_f_G_U_C_R_X": 56,
+            "CotType_a_f_G_U_C_I_Z": 57,
+            "CotType_a_f_G_U_C_E_C_W": 58,
+            "CotType_a_f_G_U_C_I_L": 59,
+            "CotType_a_f_G_U_C_R_O": 60,
+            "CotType_a_f_G_U_C_R_V": 61,
+            "CotType_a_f_G_U_H": 62,
+            "CotType_a_f_G_U_U_M_S_E": 63,
+            "CotType_a_f_G_U_S_M_C": 64,
+            "CotType_a_f_G_E_S": 65,
+            "CotType_a_f_G_E": 66,
+            "CotType_a_f_G_E_V_C_U": 67,
+            "CotType_a_f_G_E_V_C_ps": 68,
+            "CotType_a_u_G_E_V": 69,
+            "CotType_a_f_S_N_N_R": 70,
+            "CotType_a_f_F_B": 71,
+            "CotType_b_m_p_s_p_loc": 72,
+            "CotType_b_i_v": 73,
+            "CotType_b_f_t_r": 74,
+            "CotType_b_f_t_a": 75,
+            "CotType_u_d_f_m": 76,
+            "CotType_u_d_p": 77,
+            "CotType_b_m_p_s_m": 78,
+            "CotType_b_m_p_c": 79,
+            "CotType_u_r_b_c_c": 80,
+            "CotType_u_r_b_bullseye": 81,
+            "CotType_a_f_G_E_V_A": 82,
+            "CotType_a_n_A": 83,
+            "CotType_a_u_G_U_C_F": 84,
+            "CotType_a_n_G_U_C_F": 85,
+            "CotType_a_h_G_U_C_F": 86,
+            "CotType_a_f_G_U_C_F": 87,
+            "CotType_a_u_G_I": 88,
+            "CotType_a_n_G_I": 89,
+            "CotType_a_h_G_I": 90,
+            "CotType_a_f_G_I": 91,
+            "CotType_a_u_G_E_X_M": 92,
+            "CotType_a_n_G_E_X_M": 93,
+            "CotType_a_h_G_E_X_M": 94,
+            "CotType_a_f_G_E_X_M": 95,
+            "CotType_a_u_S": 96,
+            "CotType_a_n_S": 97,
+            "CotType_a_h_S": 98,
+            "CotType_a_u_G_U_C_I_d": 99,
+            "CotType_a_n_G_U_C_I_d": 100,
+            "CotType_a_h_G_U_C_I_d": 101,
+            "CotType_a_f_G_U_C_I_d": 102,
+            "CotType_a_u_G_E_V_A_T": 103,
+            "CotType_a_n_G_E_V_A_T": 104,
+            "CotType_a_h_G_E_V_A_T": 105,
+            "CotType_a_f_G_E_V_A_T": 106,
+            "CotType_a_u_G_U_C_I": 107,
+            "CotType_a_n_G_U_C_I": 108,
+            "CotType_a_h_G_U_C_I": 109,
+            "CotType_a_n_G_E_V": 110,
+            "CotType_a_h_G_E_V": 111,
+            "CotType_a_f_G_E_V": 112,
+            "CotType_b_m_p_w_GOTO": 113,
+            "CotType_b_m_p_c_ip": 114,
+            "CotType_b_m_p_c_cp": 115,
+            "CotType_b_m_p_s_p_op": 116,
+            "CotType_u_d_v": 117,
+            "CotType_u_d_v_m": 118,
+            "CotType_u_d_c_e": 119,
+            "CotType_b_i_x_i": 120,
+            "CotType_b_t_f_d": 121,
+            "CotType_b_t_f_r": 122,
+            "CotType_b_a_o_c": 123,
+            "CotType_t_s": 124,
+            "CotType_m_t_t": 125,
+            "CotType_y": 126
+          }
+        },
+        "GeoPointSource": {
+          "values": {
+            "GeoPointSource_Unspecified": 0,
+            "GeoPointSource_GPS": 1,
+            "GeoPointSource_USER": 2,
+            "GeoPointSource_NETWORK": 3
+          }
+        },
+        "AircraftTrack": {
+          "fields": {
+            "icao": {
+              "type": "string",
+              "id": 1
+            },
+            "registration": {
+              "type": "string",
+              "id": 2
+            },
+            "flight": {
+              "type": "string",
+              "id": 3
+            },
+            "aircraftType": {
+              "type": "string",
+              "id": 4,
+              "protoName": "aircraft_type"
+            },
+            "squawk": {
+              "type": "uint32",
+              "id": 5
+            },
+            "category": {
+              "type": "string",
+              "id": 6
+            },
+            "rssiX10": {
+              "type": "sint32",
+              "id": 7,
+              "protoName": "rssi_x10"
+            },
+            "gps": {
+              "type": "bool",
+              "id": 8
+            },
+            "cotHostId": {
+              "type": "string",
+              "id": 9,
+              "protoName": "cot_host_id"
+            }
+          }
+        },
+        "CotGeoPoint": {
+          "fields": {
+            "latDeltaI": {
+              "type": "sint32",
+              "id": 1,
+              "protoName": "lat_delta_i"
+            },
+            "lonDeltaI": {
+              "type": "sint32",
+              "id": 2,
+              "protoName": "lon_delta_i"
+            }
+          }
+        },
+        "DrawnShape": {
+          "fields": {
+            "kind": {
+              "type": "Kind",
+              "id": 1
+            },
+            "style": {
+              "type": "StyleMode",
+              "id": 2
+            },
+            "majorCm": {
+              "type": "uint32",
+              "id": 3,
+              "protoName": "major_cm"
+            },
+            "minorCm": {
+              "type": "uint32",
+              "id": 4,
+              "protoName": "minor_cm"
+            },
+            "angleDeg": {
+              "type": "uint32",
+              "id": 5,
+              "protoName": "angle_deg"
+            },
+            "strokeColor": {
+              "type": "Team",
+              "id": 6,
+              "protoName": "stroke_color"
+            },
+            "strokeArgb": {
+              "type": "fixed32",
+              "id": 7,
+              "protoName": "stroke_argb"
+            },
+            "strokeWeightX10": {
+              "type": "uint32",
+              "id": 8,
+              "protoName": "stroke_weight_x10"
+            },
+            "fillColor": {
+              "type": "Team",
+              "id": 9,
+              "protoName": "fill_color"
+            },
+            "fillArgb": {
+              "type": "fixed32",
+              "id": 10,
+              "protoName": "fill_argb"
+            },
+            "labelsOn": {
+              "type": "bool",
+              "id": 11,
+              "protoName": "labels_on"
+            },
+            "vertexLatDeltas": {
+              "rule": "repeated",
+              "type": "sint32",
+              "id": 18,
+              "protoName": "vertex_lat_deltas"
+            },
+            "vertexLonDeltas": {
+              "rule": "repeated",
+              "type": "sint32",
+              "id": 19,
+              "protoName": "vertex_lon_deltas"
+            },
+            "truncated": {
+              "type": "bool",
+              "id": 13
+            },
+            "bullseyeDistanceDm": {
+              "type": "uint32",
+              "id": 14,
+              "protoName": "bullseye_distance_dm"
+            },
+            "bullseyeBearingRef": {
+              "type": "uint32",
+              "id": 15,
+              "protoName": "bullseye_bearing_ref"
+            },
+            "bullseyeFlags": {
+              "type": "uint32",
+              "id": 16,
+              "protoName": "bullseye_flags"
+            },
+            "bullseyeUidRef": {
+              "type": "string",
+              "id": 17,
+              "protoName": "bullseye_uid_ref"
+            }
+          },
+          "reserved": [
+            [
+              12,
+              12
+            ]
+          ],
+          "nested": {
+            "Kind": {
+              "values": {
+                "Kind_Unspecified": 0,
+                "Kind_Circle": 1,
+                "Kind_Rectangle": 2,
+                "Kind_Freeform": 3,
+                "Kind_Telestration": 4,
+                "Kind_Polygon": 5,
+                "Kind_RangingCircle": 6,
+                "Kind_Bullseye": 7,
+                "Kind_Ellipse": 8,
+                "Kind_Vehicle2D": 9,
+                "Kind_Vehicle3D": 10
+              }
+            },
+            "StyleMode": {
+              "values": {
+                "StyleMode_Unspecified": 0,
+                "StyleMode_StrokeOnly": 1,
+                "StyleMode_FillOnly": 2,
+                "StyleMode_StrokeAndFill": 3
+              }
+            }
+          }
+        },
+        "Marker": {
+          "fields": {
+            "kind": {
+              "type": "Kind",
+              "id": 1
+            },
+            "color": {
+              "type": "Team",
+              "id": 2
+            },
+            "colorArgb": {
+              "type": "fixed32",
+              "id": 3,
+              "protoName": "color_argb"
+            },
+            "readiness": {
+              "type": "bool",
+              "id": 4
+            },
+            "parentUid": {
+              "type": "string",
+              "id": 5,
+              "protoName": "parent_uid"
+            },
+            "parentType": {
+              "type": "string",
+              "id": 6,
+              "protoName": "parent_type"
+            },
+            "parentCallsign": {
+              "type": "string",
+              "id": 7,
+              "protoName": "parent_callsign"
+            },
+            "iconset": {
+              "type": "string",
+              "id": 8
+            }
+          },
+          "nested": {
+            "Kind": {
+              "values": {
+                "Kind_Unspecified": 0,
+                "Kind_Spot": 1,
+                "Kind_Waypoint": 2,
+                "Kind_Checkpoint": 3,
+                "Kind_SelfPosition": 4,
+                "Kind_Symbol2525": 5,
+                "Kind_SpotMap": 6,
+                "Kind_CustomIcon": 7,
+                "Kind_GoToPoint": 8,
+                "Kind_InitialPoint": 9,
+                "Kind_ContactPoint": 10,
+                "Kind_ObservationPost": 11,
+                "Kind_ImageMarker": 12
+              }
+            }
+          }
+        },
+        "RangeAndBearing": {
+          "fields": {
+            "anchor": {
+              "type": "CotGeoPoint",
+              "id": 1
+            },
+            "anchorUid": {
+              "type": "string",
+              "id": 2,
+              "protoName": "anchor_uid"
+            },
+            "rangeCm": {
+              "type": "uint32",
+              "id": 3,
+              "protoName": "range_cm"
+            },
+            "bearingCdeg": {
+              "type": "uint32",
+              "id": 4,
+              "protoName": "bearing_cdeg"
+            },
+            "strokeColor": {
+              "type": "Team",
+              "id": 5,
+              "protoName": "stroke_color"
+            },
+            "strokeArgb": {
+              "type": "fixed32",
+              "id": 6,
+              "protoName": "stroke_argb"
+            },
+            "strokeWeightX10": {
+              "type": "uint32",
+              "id": 7,
+              "protoName": "stroke_weight_x10"
+            }
+          }
+        },
+        "Route": {
+          "fields": {
+            "method": {
+              "type": "Method",
+              "id": 1
+            },
+            "direction": {
+              "type": "Direction",
+              "id": 2
+            },
+            "prefix": {
+              "type": "string",
+              "id": 3
+            },
+            "strokeWeightX10": {
+              "type": "uint32",
+              "id": 4,
+              "protoName": "stroke_weight_x10"
+            },
+            "links": {
+              "rule": "repeated",
+              "type": "Link",
+              "id": 5
+            },
+            "truncated": {
+              "type": "bool",
+              "id": 6
+            }
+          },
+          "nested": {
+            "Method": {
+              "values": {
+                "Method_Unspecified": 0,
+                "Method_Driving": 1,
+                "Method_Walking": 2,
+                "Method_Flying": 3,
+                "Method_Swimming": 4,
+                "Method_Watercraft": 5
+              }
+            },
+            "Direction": {
+              "values": {
+                "Direction_Unspecified": 0,
+                "Direction_Infil": 1,
+                "Direction_Exfil": 2
+              }
+            },
+            "Link": {
+              "fields": {
+                "point": {
+                  "type": "CotGeoPoint",
+                  "id": 1
+                },
+                "uid": {
+                  "type": "string",
+                  "id": 2
+                },
+                "callsign": {
+                  "type": "string",
+                  "id": 3
+                },
+                "linkType": {
+                  "type": "uint32",
+                  "id": 4,
+                  "protoName": "link_type"
+                }
+              }
+            }
+          }
+        },
+        "CasevacReport": {
+          "fields": {
+            "precedence": {
+              "type": "Precedence",
+              "id": 1
+            },
+            "equipmentFlags": {
+              "type": "uint32",
+              "id": 2,
+              "protoName": "equipment_flags"
+            },
+            "litterPatients": {
+              "type": "uint32",
+              "id": 3,
+              "protoName": "litter_patients"
+            },
+            "ambulatoryPatients": {
+              "type": "uint32",
+              "id": 4,
+              "protoName": "ambulatory_patients"
+            },
+            "security": {
+              "type": "Security",
+              "id": 5
+            },
+            "hlzMarking": {
+              "type": "HlzMarking",
+              "id": 6,
+              "protoName": "hlz_marking"
+            },
+            "zoneMarker": {
+              "type": "string",
+              "id": 7,
+              "protoName": "zone_marker"
+            },
+            "usMilitary": {
+              "type": "uint32",
+              "id": 8,
+              "protoName": "us_military"
+            },
+            "usCivilian": {
+              "type": "uint32",
+              "id": 9,
+              "protoName": "us_civilian"
+            },
+            "nonUsMilitary": {
+              "type": "uint32",
+              "id": 10,
+              "protoName": "non_us_military"
+            },
+            "nonUsCivilian": {
+              "type": "uint32",
+              "id": 11,
+              "protoName": "non_us_civilian"
+            },
+            "epw": {
+              "type": "uint32",
+              "id": 12
+            },
+            "child": {
+              "type": "uint32",
+              "id": 13
+            },
+            "terrainFlags": {
+              "type": "uint32",
+              "id": 14,
+              "protoName": "terrain_flags"
+            },
+            "frequency": {
+              "type": "string",
+              "id": 15
+            },
+            "title": {
+              "type": "string",
+              "id": 16
+            },
+            "medlineRemarks": {
+              "type": "string",
+              "id": 17,
+              "protoName": "medline_remarks"
+            },
+            "urgentCount": {
+              "type": "uint32",
+              "id": 18,
+              "protoName": "urgent_count"
+            },
+            "urgentSurgicalCount": {
+              "type": "uint32",
+              "id": 19,
+              "protoName": "urgent_surgical_count"
+            },
+            "priorityCount": {
+              "type": "uint32",
+              "id": 20,
+              "protoName": "priority_count"
+            },
+            "routineCount": {
+              "type": "uint32",
+              "id": 21,
+              "protoName": "routine_count"
+            },
+            "convenienceCount": {
+              "type": "uint32",
+              "id": 22,
+              "protoName": "convenience_count"
+            },
+            "equipmentDetail": {
+              "type": "string",
+              "id": 23,
+              "protoName": "equipment_detail"
+            },
+            "zoneProtectedCoord": {
+              "type": "string",
+              "id": 24,
+              "protoName": "zone_protected_coord"
+            },
+            "terrainSlopeDir": {
+              "type": "string",
+              "id": 25,
+              "protoName": "terrain_slope_dir"
+            },
+            "terrainOtherDetail": {
+              "type": "string",
+              "id": 26,
+              "protoName": "terrain_other_detail"
+            },
+            "markedBy": {
+              "type": "string",
+              "id": 27,
+              "protoName": "marked_by"
+            },
+            "obstacles": {
+              "type": "string",
+              "id": 28
+            },
+            "windsAreFrom": {
+              "type": "string",
+              "id": 29,
+              "protoName": "winds_are_from"
+            },
+            "friendlies": {
+              "type": "string",
+              "id": 30
+            },
+            "enemy": {
+              "type": "string",
+              "id": 31
+            },
+            "hlzRemarks": {
+              "type": "string",
+              "id": 32,
+              "protoName": "hlz_remarks"
+            },
+            "zmist": {
+              "rule": "repeated",
+              "type": "ZMistEntry",
+              "id": 33
+            }
+          },
+          "nested": {
+            "Precedence": {
+              "values": {
+                "Precedence_Unspecified": 0,
+                "Precedence_Urgent": 1,
+                "Precedence_UrgentSurgical": 2,
+                "Precedence_Priority": 3,
+                "Precedence_Routine": 4,
+                "Precedence_Convenience": 5
+              }
+            },
+            "HlzMarking": {
+              "values": {
+                "HlzMarking_Unspecified": 0,
+                "HlzMarking_Panels": 1,
+                "HlzMarking_PyroSignal": 2,
+                "HlzMarking_Smoke": 3,
+                "HlzMarking_None": 4,
+                "HlzMarking_Other": 5
+              }
+            },
+            "Security": {
+              "values": {
+                "Security_Unspecified": 0,
+                "Security_NoEnemy": 1,
+                "Security_PossibleEnemy": 2,
+                "Security_EnemyInArea": 3,
+                "Security_EnemyInArmedContact": 4
+              }
+            }
+          }
+        },
+        "ZMistEntry": {
+          "fields": {
+            "title": {
+              "type": "string",
+              "id": 1
+            },
+            "z": {
+              "type": "string",
+              "id": 2
+            },
+            "m": {
+              "type": "string",
+              "id": 3
+            },
+            "i": {
+              "type": "string",
+              "id": 4
+            },
+            "s": {
+              "type": "string",
+              "id": 5
+            },
+            "t": {
+              "type": "string",
+              "id": 6
+            }
+          }
+        },
+        "EmergencyAlert": {
+          "fields": {
+            "type": {
+              "type": "Type",
+              "id": 1
+            },
+            "authoringUid": {
+              "type": "string",
+              "id": 2,
+              "protoName": "authoring_uid"
+            },
+            "cancelReferenceUid": {
+              "type": "string",
+              "id": 3,
+              "protoName": "cancel_reference_uid"
+            }
+          },
+          "nested": {
+            "Type": {
+              "values": {
+                "Type_Unspecified": 0,
+                "Type_Alert911": 1,
+                "Type_RingTheBell": 2,
+                "Type_InContact": 3,
+                "Type_GeoFenceBreached": 4,
+                "Type_Custom": 5,
+                "Type_Cancel": 6
+              }
+            }
+          }
+        },
+        "TaskRequest": {
+          "fields": {
+            "taskType": {
+              "type": "string",
+              "id": 1,
+              "protoName": "task_type"
+            },
+            "targetUid": {
+              "type": "string",
+              "id": 2,
+              "protoName": "target_uid"
+            },
+            "assigneeUid": {
+              "type": "string",
+              "id": 3,
+              "protoName": "assignee_uid"
+            },
+            "priority": {
+              "type": "Priority",
+              "id": 4
+            },
+            "status": {
+              "type": "Status",
+              "id": 5
+            },
+            "note": {
+              "type": "string",
+              "id": 6
+            }
+          },
+          "nested": {
+            "Priority": {
+              "values": {
+                "Priority_Unspecified": 0,
+                "Priority_Low": 1,
+                "Priority_Normal": 2,
+                "Priority_High": 3,
+                "Priority_Critical": 4
+              }
+            },
+            "Status": {
+              "values": {
+                "Status_Unspecified": 0,
+                "Status_Pending": 1,
+                "Status_Acknowledged": 2,
+                "Status_InProgress": 3,
+                "Status_Completed": 4,
+                "Status_Cancelled": 5
+              }
+            }
+          }
+        },
+        "TAKEnvironment": {
+          "fields": {
+            "temperatureCX10": {
+              "type": "sint32",
+              "id": 1,
+              "protoName": "temperature_c_x10"
+            },
+            "windDirectionDeg": {
+              "type": "uint32",
+              "id": 2,
+              "protoName": "wind_direction_deg"
+            },
+            "windSpeedCmS": {
+              "type": "uint32",
+              "id": 3,
+              "protoName": "wind_speed_cm_s"
+            }
+          }
+        },
+        "SensorFov": {
+          "oneofs": {
+            "_rangeM": {
+              "oneof": [
+                "rangeM"
+              ]
+            }
+          },
+          "fields": {
+            "type": {
+              "type": "SensorType",
+              "id": 1
+            },
+            "azimuthDeg": {
+              "type": "uint32",
+              "id": 2,
+              "protoName": "azimuth_deg"
+            },
+            "rangeM": {
+              "type": "uint32",
+              "id": 3,
+              "protoName": "range_m",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "fovHorizontalDeg": {
+              "type": "uint32",
+              "id": 4,
+              "protoName": "fov_horizontal_deg"
+            },
+            "fovVerticalDeg": {
+              "type": "uint32",
+              "id": 5,
+              "protoName": "fov_vertical_deg"
+            },
+            "elevationDeg": {
+              "type": "sint32",
+              "id": 6,
+              "protoName": "elevation_deg"
+            },
+            "rollDeg": {
+              "type": "sint32",
+              "id": 7,
+              "protoName": "roll_deg"
+            },
+            "model": {
+              "type": "string",
+              "id": 8
+            }
+          },
+          "nested": {
+            "SensorType": {
+              "values": {
+                "SensorType_Unspecified": 0,
+                "SensorType_Camera": 1,
+                "SensorType_Thermal": 2,
+                "SensorType_Laser": 3,
+                "SensorType_Nvg": 4,
+                "SensorType_Rf": 5,
+                "SensorType_Other": 6
+              }
+            }
+          }
+        },
+        "TakTalkMessage": {
+          "fields": {
+            "text": {
+              "type": "string",
+              "id": 1
+            },
+            "chatroomId": {
+              "type": "string",
+              "id": 2,
+              "protoName": "chatroom_id"
+            },
+            "lang": {
+              "type": "string",
+              "id": 3
+            },
+            "fromVoice": {
+              "type": "bool",
+              "id": 4,
+              "protoName": "from_voice"
+            }
+          }
+        },
+        "TakTalkRoomData": {
+          "fields": {
+            "senderCallsign": {
+              "type": "string",
+              "id": 1,
+              "protoName": "sender_callsign",
+              "options": {
+                "deprecated": true
+              }
+            },
+            "roomId": {
+              "type": "string",
+              "id": 2,
+              "protoName": "room_id"
+            },
+            "roomName": {
+              "type": "string",
+              "id": 3,
+              "protoName": "room_name"
+            },
+            "participants": {
+              "rule": "repeated",
+              "type": "string",
+              "id": 4
+            }
+          }
+        },
+        "Marti": {
+          "fields": {
+            "destCallsign": {
+              "rule": "repeated",
+              "type": "string",
+              "id": 1,
+              "protoName": "dest_callsign"
+            }
+          }
+        },
+        "TAKPacketV2": {
+          "oneofs": {
+            "_environment": {
+              "oneof": [
+                "environment"
+              ]
+            },
+            "_sensorFov": {
+              "oneof": [
+                "sensorFov"
+              ]
+            },
+            "_marti": {
+              "oneof": [
+                "marti"
+              ]
+            },
+            "payloadVariant": {
+              "oneof": [
+                "chat",
+                "aircraft",
+                "rawDetail",
+                "shape",
+                "marker",
+                "rab",
+                "route",
+                "casevac",
+                "emergency",
+                "task",
+                "taktalk",
+                "taktalkRoom"
+              ]
+            }
+          },
+          "fields": {
+            "cotTypeId": {
+              "type": "CotType",
+              "id": 1,
+              "protoName": "cot_type_id"
+            },
+            "how": {
+              "type": "CotHow",
+              "id": 2
+            },
+            "callsign": {
+              "type": "string",
+              "id": 3
+            },
+            "team": {
+              "type": "Team",
+              "id": 4
+            },
+            "role": {
+              "type": "MemberRole",
+              "id": 5
+            },
+            "latitudeI": {
+              "type": "sfixed32",
+              "id": 6,
+              "protoName": "latitude_i"
+            },
+            "longitudeI": {
+              "type": "sfixed32",
+              "id": 7,
+              "protoName": "longitude_i"
+            },
+            "altitude": {
+              "type": "sint32",
+              "id": 8
+            },
+            "speed": {
+              "type": "uint32",
+              "id": 9
+            },
+            "course": {
+              "type": "uint32",
+              "id": 10
+            },
+            "battery": {
+              "type": "uint32",
+              "id": 11
+            },
+            "geoSrc": {
+              "type": "GeoPointSource",
+              "id": 12,
+              "protoName": "geo_src"
+            },
+            "altSrc": {
+              "type": "GeoPointSource",
+              "id": 13,
+              "protoName": "alt_src"
+            },
+            "uid": {
+              "type": "string",
+              "id": 14
+            },
+            "deviceCallsign": {
+              "type": "string",
+              "id": 15,
+              "protoName": "device_callsign"
+            },
+            "staleSeconds": {
+              "type": "uint32",
+              "id": 16,
+              "protoName": "stale_seconds"
+            },
+            "takVersion": {
+              "type": "string",
+              "id": 17,
+              "protoName": "tak_version"
+            },
+            "takDevice": {
+              "type": "string",
+              "id": 18,
+              "protoName": "tak_device"
+            },
+            "takPlatform": {
+              "type": "string",
+              "id": 19,
+              "protoName": "tak_platform"
+            },
+            "takOs": {
+              "type": "string",
+              "id": 20,
+              "protoName": "tak_os"
+            },
+            "endpoint": {
+              "type": "string",
+              "id": 21
+            },
+            "phone": {
+              "type": "string",
+              "id": 22
+            },
+            "cotTypeStr": {
+              "type": "string",
+              "id": 23,
+              "protoName": "cot_type_str"
+            },
+            "remarks": {
+              "type": "string",
+              "id": 24
+            },
+            "environment": {
+              "type": "TAKEnvironment",
+              "id": 25,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "sensorFov": {
+              "type": "SensorFov",
+              "id": 26,
+              "protoName": "sensor_fov",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "marti": {
+              "type": "Marti",
+              "id": 29,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "chat": {
+              "type": "GeoChat",
+              "id": 31
+            },
+            "aircraft": {
+              "type": "AircraftTrack",
+              "id": 32
+            },
+            "rawDetail": {
+              "type": "bytes",
+              "id": 33,
+              "protoName": "raw_detail"
+            },
+            "shape": {
+              "type": "DrawnShape",
+              "id": 34
+            },
+            "marker": {
+              "type": "Marker",
+              "id": 35
+            },
+            "rab": {
+              "type": "RangeAndBearing",
+              "id": 36
+            },
+            "route": {
+              "type": "Route",
+              "id": 37
+            },
+            "casevac": {
+              "type": "CasevacReport",
+              "id": 38
+            },
+            "emergency": {
+              "type": "EmergencyAlert",
+              "id": 39
+            },
+            "task": {
+              "type": "TaskRequest",
+              "id": 40
+            },
+            "taktalk": {
+              "type": "TakTalkMessage",
+              "id": 41
+            },
+            "taktalkRoom": {
+              "type": "TakTalkRoomData",
+              "id": 42,
+              "protoName": "taktalk_room"
+            }
+          },
+          "reserved": [
+            [
+              27,
+              27
+            ],
+            [
+              28,
+              28
+            ],
+            [
+              30,
+              30
+            ]
+          ]
+        },
+        "PortNum": {
+          "values": {
+            "UNKNOWN_APP": 0,
+            "TEXT_MESSAGE_APP": 1,
+            "REMOTE_HARDWARE_APP": 2,
+            "POSITION_APP": 3,
+            "NODEINFO_APP": 4,
+            "ROUTING_APP": 5,
+            "ADMIN_APP": 6,
+            "TEXT_MESSAGE_COMPRESSED_APP": 7,
+            "WAYPOINT_APP": 8,
+            "AUDIO_APP": 9,
+            "DETECTION_SENSOR_APP": 10,
+            "ALERT_APP": 11,
+            "KEY_VERIFICATION_APP": 12,
+            "REMOTE_SHELL_APP": 13,
+            "REPLY_APP": 32,
+            "IP_TUNNEL_APP": 33,
+            "PAXCOUNTER_APP": 34,
+            "STORE_FORWARD_PLUSPLUS_APP": 35,
+            "NODE_STATUS_APP": 36,
+            "SERIAL_APP": 64,
+            "STORE_FORWARD_APP": 65,
+            "RANGE_TEST_APP": 66,
+            "TELEMETRY_APP": 67,
+            "ZPS_APP": 68,
+            "SIMULATOR_APP": 69,
+            "TRACEROUTE_APP": 70,
+            "NEIGHBORINFO_APP": 71,
+            "ATAK_PLUGIN": 72,
+            "MAP_REPORT_APP": 73,
+            "POWERSTRESS_APP": 74,
+            "LORAWAN_BRIDGE": 75,
+            "RETICULUM_TUNNEL_APP": 76,
+            "CAYENNE_APP": 77,
+            "ATAK_PLUGIN_V2": 78,
+            "GROUPALARM_APP": 112,
+            "PRIVATE_APP": 256,
+            "ATAK_FORWARDER": 257,
+            "MAX": 511
+          }
+        },
+        "DeviceMetrics": {
+          "oneofs": {
+            "_batteryLevel": {
+              "oneof": [
+                "batteryLevel"
+              ]
+            },
+            "_voltage": {
+              "oneof": [
+                "voltage"
+              ]
+            },
+            "_channelUtilization": {
+              "oneof": [
+                "channelUtilization"
+              ]
+            },
+            "_airUtilTx": {
+              "oneof": [
+                "airUtilTx"
+              ]
+            },
+            "_uptimeSeconds": {
+              "oneof": [
+                "uptimeSeconds"
+              ]
+            }
+          },
+          "fields": {
+            "batteryLevel": {
+              "type": "uint32",
+              "id": 1,
+              "protoName": "battery_level",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "voltage": {
+              "type": "float",
+              "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "channelUtilization": {
+              "type": "float",
+              "id": 3,
+              "protoName": "channel_utilization",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "airUtilTx": {
+              "type": "float",
+              "id": 4,
+              "protoName": "air_util_tx",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "uptimeSeconds": {
+              "type": "uint32",
+              "id": 5,
+              "protoName": "uptime_seconds",
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "EnvironmentMetrics": {
+          "oneofs": {
+            "_temperature": {
+              "oneof": [
+                "temperature"
+              ]
+            },
+            "_relativeHumidity": {
+              "oneof": [
+                "relativeHumidity"
+              ]
+            },
+            "_barometricPressure": {
+              "oneof": [
+                "barometricPressure"
+              ]
+            },
+            "_gasResistance": {
+              "oneof": [
+                "gasResistance"
+              ]
+            },
+            "_voltage": {
+              "oneof": [
+                "voltage"
+              ]
+            },
+            "_current": {
+              "oneof": [
+                "current"
+              ]
+            },
+            "_iaq": {
+              "oneof": [
+                "iaq"
+              ]
+            },
+            "_distance": {
+              "oneof": [
+                "distance"
+              ]
+            },
+            "_lux": {
+              "oneof": [
+                "lux"
+              ]
+            },
+            "_whiteLux": {
+              "oneof": [
+                "whiteLux"
+              ]
+            },
+            "_irLux": {
+              "oneof": [
+                "irLux"
+              ]
+            },
+            "_uvLux": {
+              "oneof": [
+                "uvLux"
+              ]
+            },
+            "_windDirection": {
+              "oneof": [
+                "windDirection"
+              ]
+            },
+            "_windSpeed": {
+              "oneof": [
+                "windSpeed"
+              ]
+            },
+            "_weight": {
+              "oneof": [
+                "weight"
+              ]
+            },
+            "_windGust": {
+              "oneof": [
+                "windGust"
+              ]
+            },
+            "_windLull": {
+              "oneof": [
+                "windLull"
+              ]
+            },
+            "_radiation": {
+              "oneof": [
+                "radiation"
+              ]
+            },
+            "_rainfall_1h": {
+              "oneof": [
+                "rainfall_1h"
+              ]
+            },
+            "_rainfall_24h": {
+              "oneof": [
+                "rainfall_24h"
+              ]
+            },
+            "_soilMoisture": {
+              "oneof": [
+                "soilMoisture"
+              ]
+            },
+            "_soilTemperature": {
+              "oneof": [
+                "soilTemperature"
+              ]
+            }
+          },
+          "fields": {
+            "temperature": {
+              "type": "float",
+              "id": 1,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "relativeHumidity": {
+              "type": "float",
+              "id": 2,
+              "protoName": "relative_humidity",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "barometricPressure": {
+              "type": "float",
+              "id": 3,
+              "protoName": "barometric_pressure",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "gasResistance": {
+              "type": "float",
+              "id": 4,
+              "protoName": "gas_resistance",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "voltage": {
+              "type": "float",
+              "id": 5,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "current": {
+              "type": "float",
+              "id": 6,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "iaq": {
+              "type": "uint32",
+              "id": 7,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "distance": {
+              "type": "float",
+              "id": 8,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "lux": {
+              "type": "float",
+              "id": 9,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "whiteLux": {
+              "type": "float",
+              "id": 10,
+              "protoName": "white_lux",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "irLux": {
+              "type": "float",
+              "id": 11,
+              "protoName": "ir_lux",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "uvLux": {
+              "type": "float",
+              "id": 12,
+              "protoName": "uv_lux",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "windDirection": {
+              "type": "uint32",
+              "id": 13,
+              "protoName": "wind_direction",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "windSpeed": {
+              "type": "float",
+              "id": 14,
+              "protoName": "wind_speed",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "weight": {
+              "type": "float",
+              "id": 15,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "windGust": {
+              "type": "float",
+              "id": 16,
+              "protoName": "wind_gust",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "windLull": {
+              "type": "float",
+              "id": 17,
+              "protoName": "wind_lull",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "radiation": {
+              "type": "float",
+              "id": 18,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "rainfall_1h": {
+              "type": "float",
+              "id": 19,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "rainfall_24h": {
+              "type": "float",
+              "id": 20,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "soilMoisture": {
+              "type": "uint32",
+              "id": 21,
+              "protoName": "soil_moisture",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "soilTemperature": {
+              "type": "float",
+              "id": 22,
+              "protoName": "soil_temperature",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "oneWireTemperature": {
+              "rule": "repeated",
+              "type": "float",
+              "id": 23,
+              "protoName": "one_wire_temperature"
+            }
+          }
+        },
+        "PowerMetrics": {
+          "oneofs": {
+            "_ch1Voltage": {
+              "oneof": [
+                "ch1Voltage"
+              ]
+            },
+            "_ch1Current": {
+              "oneof": [
+                "ch1Current"
+              ]
+            },
+            "_ch2Voltage": {
+              "oneof": [
+                "ch2Voltage"
+              ]
+            },
+            "_ch2Current": {
+              "oneof": [
+                "ch2Current"
+              ]
+            },
+            "_ch3Voltage": {
+              "oneof": [
+                "ch3Voltage"
+              ]
+            },
+            "_ch3Current": {
+              "oneof": [
+                "ch3Current"
+              ]
+            },
+            "_ch4Voltage": {
+              "oneof": [
+                "ch4Voltage"
+              ]
+            },
+            "_ch4Current": {
+              "oneof": [
+                "ch4Current"
+              ]
+            },
+            "_ch5Voltage": {
+              "oneof": [
+                "ch5Voltage"
+              ]
+            },
+            "_ch5Current": {
+              "oneof": [
+                "ch5Current"
+              ]
+            },
+            "_ch6Voltage": {
+              "oneof": [
+                "ch6Voltage"
+              ]
+            },
+            "_ch6Current": {
+              "oneof": [
+                "ch6Current"
+              ]
+            },
+            "_ch7Voltage": {
+              "oneof": [
+                "ch7Voltage"
+              ]
+            },
+            "_ch7Current": {
+              "oneof": [
+                "ch7Current"
+              ]
+            },
+            "_ch8Voltage": {
+              "oneof": [
+                "ch8Voltage"
+              ]
+            },
+            "_ch8Current": {
+              "oneof": [
+                "ch8Current"
+              ]
+            }
+          },
+          "fields": {
+            "ch1Voltage": {
+              "type": "float",
+              "id": 1,
+              "protoName": "ch1_voltage",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "ch1Current": {
+              "type": "float",
+              "id": 2,
+              "protoName": "ch1_current",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "ch2Voltage": {
+              "type": "float",
+              "id": 3,
+              "protoName": "ch2_voltage",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "ch2Current": {
+              "type": "float",
+              "id": 4,
+              "protoName": "ch2_current",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "ch3Voltage": {
+              "type": "float",
+              "id": 5,
+              "protoName": "ch3_voltage",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "ch3Current": {
+              "type": "float",
+              "id": 6,
+              "protoName": "ch3_current",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "ch4Voltage": {
+              "type": "float",
+              "id": 7,
+              "protoName": "ch4_voltage",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "ch4Current": {
+              "type": "float",
+              "id": 8,
+              "protoName": "ch4_current",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "ch5Voltage": {
+              "type": "float",
+              "id": 9,
+              "protoName": "ch5_voltage",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "ch5Current": {
+              "type": "float",
+              "id": 10,
+              "protoName": "ch5_current",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "ch6Voltage": {
+              "type": "float",
+              "id": 11,
+              "protoName": "ch6_voltage",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "ch6Current": {
+              "type": "float",
+              "id": 12,
+              "protoName": "ch6_current",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "ch7Voltage": {
+              "type": "float",
+              "id": 13,
+              "protoName": "ch7_voltage",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "ch7Current": {
+              "type": "float",
+              "id": 14,
+              "protoName": "ch7_current",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "ch8Voltage": {
+              "type": "float",
+              "id": 15,
+              "protoName": "ch8_voltage",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "ch8Current": {
+              "type": "float",
+              "id": 16,
+              "protoName": "ch8_current",
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "AirQualityMetrics": {
+          "oneofs": {
+            "_pm10Standard": {
+              "oneof": [
+                "pm10Standard"
+              ]
+            },
+            "_pm25Standard": {
+              "oneof": [
+                "pm25Standard"
+              ]
+            },
+            "_pm100Standard": {
+              "oneof": [
+                "pm100Standard"
+              ]
+            },
+            "_pm10Environmental": {
+              "oneof": [
+                "pm10Environmental"
+              ]
+            },
+            "_pm25Environmental": {
+              "oneof": [
+                "pm25Environmental"
+              ]
+            },
+            "_pm100Environmental": {
+              "oneof": [
+                "pm100Environmental"
+              ]
+            },
+            "_particles_03um": {
+              "oneof": [
+                "particles_03um"
+              ]
+            },
+            "_particles_05um": {
+              "oneof": [
+                "particles_05um"
+              ]
+            },
+            "_particles_10um": {
+              "oneof": [
+                "particles_10um"
+              ]
+            },
+            "_particles_25um": {
+              "oneof": [
+                "particles_25um"
+              ]
+            },
+            "_particles_50um": {
+              "oneof": [
+                "particles_50um"
+              ]
+            },
+            "_particles_100um": {
+              "oneof": [
+                "particles_100um"
+              ]
+            },
+            "_co2": {
+              "oneof": [
+                "co2"
+              ]
+            },
+            "_co2Temperature": {
+              "oneof": [
+                "co2Temperature"
+              ]
+            },
+            "_co2Humidity": {
+              "oneof": [
+                "co2Humidity"
+              ]
+            },
+            "_formFormaldehyde": {
+              "oneof": [
+                "formFormaldehyde"
+              ]
+            },
+            "_formHumidity": {
+              "oneof": [
+                "formHumidity"
+              ]
+            },
+            "_formTemperature": {
+              "oneof": [
+                "formTemperature"
+              ]
+            },
+            "_pm40Standard": {
+              "oneof": [
+                "pm40Standard"
+              ]
+            },
+            "_particles_40um": {
+              "oneof": [
+                "particles_40um"
+              ]
+            },
+            "_pmTemperature": {
+              "oneof": [
+                "pmTemperature"
+              ]
+            },
+            "_pmHumidity": {
+              "oneof": [
+                "pmHumidity"
+              ]
+            },
+            "_pmVocIdx": {
+              "oneof": [
+                "pmVocIdx"
+              ]
+            },
+            "_pmNoxIdx": {
+              "oneof": [
+                "pmNoxIdx"
+              ]
+            },
+            "_particlesTps": {
+              "oneof": [
+                "particlesTps"
+              ]
+            }
+          },
+          "fields": {
+            "pm10Standard": {
+              "type": "uint32",
+              "id": 1,
+              "protoName": "pm10_standard",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "pm25Standard": {
+              "type": "uint32",
+              "id": 2,
+              "protoName": "pm25_standard",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "pm100Standard": {
+              "type": "uint32",
+              "id": 3,
+              "protoName": "pm100_standard",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "pm10Environmental": {
+              "type": "uint32",
+              "id": 4,
+              "protoName": "pm10_environmental",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "pm25Environmental": {
+              "type": "uint32",
+              "id": 5,
+              "protoName": "pm25_environmental",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "pm100Environmental": {
+              "type": "uint32",
+              "id": 6,
+              "protoName": "pm100_environmental",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "particles_03um": {
+              "type": "uint32",
+              "id": 7,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "particles_05um": {
+              "type": "uint32",
+              "id": 8,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "particles_10um": {
+              "type": "uint32",
+              "id": 9,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "particles_25um": {
+              "type": "uint32",
+              "id": 10,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "particles_50um": {
+              "type": "uint32",
+              "id": 11,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "particles_100um": {
+              "type": "uint32",
+              "id": 12,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "co2": {
+              "type": "uint32",
+              "id": 13,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "co2Temperature": {
+              "type": "float",
+              "id": 14,
+              "protoName": "co2_temperature",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "co2Humidity": {
+              "type": "float",
+              "id": 15,
+              "protoName": "co2_humidity",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "formFormaldehyde": {
+              "type": "float",
+              "id": 16,
+              "protoName": "form_formaldehyde",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "formHumidity": {
+              "type": "float",
+              "id": 17,
+              "protoName": "form_humidity",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "formTemperature": {
+              "type": "float",
+              "id": 18,
+              "protoName": "form_temperature",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "pm40Standard": {
+              "type": "uint32",
+              "id": 19,
+              "protoName": "pm40_standard",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "particles_40um": {
+              "type": "uint32",
+              "id": 20,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "pmTemperature": {
+              "type": "float",
+              "id": 21,
+              "protoName": "pm_temperature",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "pmHumidity": {
+              "type": "float",
+              "id": 22,
+              "protoName": "pm_humidity",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "pmVocIdx": {
+              "type": "float",
+              "id": 23,
+              "protoName": "pm_voc_idx",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "pmNoxIdx": {
+              "type": "float",
+              "id": 24,
+              "protoName": "pm_nox_idx",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "particlesTps": {
+              "type": "float",
+              "id": 25,
+              "protoName": "particles_tps",
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "LocalStats": {
+          "fields": {
+            "uptimeSeconds": {
+              "type": "uint32",
+              "id": 1,
+              "protoName": "uptime_seconds"
+            },
+            "channelUtilization": {
+              "type": "float",
+              "id": 2,
+              "protoName": "channel_utilization"
+            },
+            "airUtilTx": {
+              "type": "float",
+              "id": 3,
+              "protoName": "air_util_tx"
+            },
+            "numPacketsTx": {
+              "type": "uint32",
+              "id": 4,
+              "protoName": "num_packets_tx"
+            },
+            "numPacketsRx": {
+              "type": "uint32",
+              "id": 5,
+              "protoName": "num_packets_rx"
+            },
+            "numPacketsRxBad": {
+              "type": "uint32",
+              "id": 6,
+              "protoName": "num_packets_rx_bad"
+            },
+            "numOnlineNodes": {
+              "type": "uint32",
+              "id": 7,
+              "protoName": "num_online_nodes"
+            },
+            "numTotalNodes": {
+              "type": "uint32",
+              "id": 8,
+              "protoName": "num_total_nodes"
+            },
+            "numRxDupe": {
+              "type": "uint32",
+              "id": 9,
+              "protoName": "num_rx_dupe"
+            },
+            "numTxRelay": {
+              "type": "uint32",
+              "id": 10,
+              "protoName": "num_tx_relay"
+            },
+            "numTxRelayCanceled": {
+              "type": "uint32",
+              "id": 11,
+              "protoName": "num_tx_relay_canceled"
+            },
+            "heapTotalBytes": {
+              "type": "uint32",
+              "id": 12,
+              "protoName": "heap_total_bytes"
+            },
+            "heapFreeBytes": {
+              "type": "uint32",
+              "id": 13,
+              "protoName": "heap_free_bytes"
+            },
+            "numTxDropped": {
+              "type": "uint32",
+              "id": 14,
+              "protoName": "num_tx_dropped"
+            },
+            "noiseFloor": {
+              "type": "int32",
+              "id": 15,
+              "protoName": "noise_floor"
+            }
+          }
+        },
+        "TrafficManagementStats": {
+          "fields": {
+            "packetsInspected": {
+              "type": "uint32",
+              "id": 1,
+              "protoName": "packets_inspected"
+            },
+            "positionDedupDrops": {
+              "type": "uint32",
+              "id": 2,
+              "protoName": "position_dedup_drops"
+            },
+            "nodeinfoCacheHits": {
+              "type": "uint32",
+              "id": 3,
+              "protoName": "nodeinfo_cache_hits"
+            },
+            "rateLimitDrops": {
+              "type": "uint32",
+              "id": 4,
+              "protoName": "rate_limit_drops"
+            },
+            "unknownPacketDrops": {
+              "type": "uint32",
+              "id": 5,
+              "protoName": "unknown_packet_drops"
+            },
+            "hopExhaustedPackets": {
+              "type": "uint32",
+              "id": 6,
+              "protoName": "hop_exhausted_packets"
+            },
+            "routerHopsPreserved": {
+              "type": "uint32",
+              "id": 7,
+              "protoName": "router_hops_preserved"
+            }
+          }
+        },
+        "HealthMetrics": {
+          "oneofs": {
+            "_heartBpm": {
+              "oneof": [
+                "heartBpm"
+              ]
+            },
+            "_spO2": {
+              "oneof": [
+                "spO2"
+              ]
+            },
+            "_temperature": {
+              "oneof": [
+                "temperature"
+              ]
+            }
+          },
+          "fields": {
+            "heartBpm": {
+              "type": "uint32",
+              "id": 1,
+              "protoName": "heart_bpm",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "spO2": {
+              "type": "uint32",
+              "id": 2,
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "temperature": {
+              "type": "float",
+              "id": 3,
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "HostMetrics": {
+          "oneofs": {
+            "_diskfree2Bytes": {
+              "oneof": [
+                "diskfree2Bytes"
+              ]
+            },
+            "_diskfree3Bytes": {
+              "oneof": [
+                "diskfree3Bytes"
+              ]
+            },
+            "_userString": {
+              "oneof": [
+                "userString"
+              ]
+            }
+          },
+          "fields": {
+            "uptimeSeconds": {
+              "type": "uint32",
+              "id": 1,
+              "protoName": "uptime_seconds"
+            },
+            "freememBytes": {
+              "type": "uint64",
+              "id": 2,
+              "protoName": "freemem_bytes"
+            },
+            "diskfree1Bytes": {
+              "type": "uint64",
+              "id": 3,
+              "protoName": "diskfree1_bytes"
+            },
+            "diskfree2Bytes": {
+              "type": "uint64",
+              "id": 4,
+              "protoName": "diskfree2_bytes",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "diskfree3Bytes": {
+              "type": "uint64",
+              "id": 5,
+              "protoName": "diskfree3_bytes",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "load1": {
+              "type": "uint32",
+              "id": 6
+            },
+            "load5": {
+              "type": "uint32",
+              "id": 7
+            },
+            "load15": {
+              "type": "uint32",
+              "id": 8
+            },
+            "userString": {
+              "type": "string",
+              "id": 9,
+              "protoName": "user_string",
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "Telemetry": {
+          "oneofs": {
+            "variant": {
+              "oneof": [
+                "deviceMetrics",
+                "environmentMetrics",
+                "airQualityMetrics",
+                "powerMetrics",
+                "localStats",
+                "healthMetrics",
+                "hostMetrics",
+                "trafficManagementStats"
+              ]
+            }
+          },
+          "fields": {
+            "time": {
+              "type": "fixed32",
+              "id": 1
+            },
+            "deviceMetrics": {
+              "type": "DeviceMetrics",
+              "id": 2,
+              "protoName": "device_metrics"
+            },
+            "environmentMetrics": {
+              "type": "EnvironmentMetrics",
+              "id": 3,
+              "protoName": "environment_metrics"
+            },
+            "airQualityMetrics": {
+              "type": "AirQualityMetrics",
+              "id": 4,
+              "protoName": "air_quality_metrics"
+            },
+            "powerMetrics": {
+              "type": "PowerMetrics",
+              "id": 5,
+              "protoName": "power_metrics"
+            },
+            "localStats": {
+              "type": "LocalStats",
+              "id": 6,
+              "protoName": "local_stats"
+            },
+            "healthMetrics": {
+              "type": "HealthMetrics",
+              "id": 7,
+              "protoName": "health_metrics"
+            },
+            "hostMetrics": {
+              "type": "HostMetrics",
+              "id": 8,
+              "protoName": "host_metrics"
+            },
+            "trafficManagementStats": {
+              "type": "TrafficManagementStats",
+              "id": 9,
+              "protoName": "traffic_management_stats"
+            }
+          }
+        },
+        "TelemetrySensorType": {
+          "values": {
+            "SENSOR_UNSET": 0,
+            "BME280": 1,
+            "BME680": 2,
+            "MCP9808": 3,
+            "INA260": 4,
+            "INA219": 5,
+            "BMP280": 6,
+            "SHTC3": 7,
+            "LPS22": 8,
+            "QMC6310": 9,
+            "QMI8658": 10,
+            "QMC5883L": 11,
+            "SHT31": 12,
+            "PMSA003I": 13,
+            "INA3221": 14,
+            "BMP085": 15,
+            "RCWL9620": 16,
+            "SHT4X": 17,
+            "VEML7700": 18,
+            "MLX90632": 19,
+            "OPT3001": 20,
+            "LTR390UV": 21,
+            "TSL25911FN": 22,
+            "AHT10": 23,
+            "DFROBOT_LARK": 24,
+            "NAU7802": 25,
+            "BMP3XX": 26,
+            "ICM20948": 27,
+            "MAX17048": 28,
+            "CUSTOM_SENSOR": 29,
+            "MAX30102": 30,
+            "MLX90614": 31,
+            "SCD4X": 32,
+            "RADSENS": 33,
+            "INA226": 34,
+            "DFROBOT_RAIN": 35,
+            "DPS310": 36,
+            "RAK12035": 37,
+            "MAX17261": 38,
+            "PCT2075": 39,
+            "ADS1X15": 40,
+            "ADS1X15_ALT": 41,
+            "SFA30": 42,
+            "SEN5X": 43,
+            "TSL2561": 44,
+            "BH1750": 45,
+            "HDC1080": 46,
+            "SHT21": 47,
+            "STC31": 48,
+            "SCD30": 49,
+            "SHTXX": 50,
+            "DS248X": 51,
+            "MMC5983MA": 52,
+            "ICM42607P": 53
+          }
+        },
+        "Nau7802Config": {
+          "fields": {
+            "zeroOffset": {
+              "type": "int32",
+              "id": 1
+            },
+            "calibrationFactor": {
+              "type": "float",
+              "id": 2
+            }
+          }
+        },
+        "SEN5XState": {
+          "oneofs": {
+            "_vocStateTime": {
+              "oneof": [
+                "vocStateTime"
+              ]
+            },
+            "_vocStateValid": {
+              "oneof": [
+                "vocStateValid"
+              ]
+            },
+            "_vocStateArray": {
+              "oneof": [
+                "vocStateArray"
+              ]
+            }
+          },
+          "fields": {
+            "lastCleaningTime": {
+              "type": "uint32",
+              "id": 1,
+              "protoName": "last_cleaning_time"
+            },
+            "lastCleaningValid": {
+              "type": "bool",
+              "id": 2,
+              "protoName": "last_cleaning_valid"
+            },
+            "oneShotMode": {
+              "type": "bool",
+              "id": 3,
+              "protoName": "one_shot_mode"
+            },
+            "vocStateTime": {
+              "type": "uint32",
+              "id": 4,
+              "protoName": "voc_state_time",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "vocStateValid": {
+              "type": "bool",
+              "id": 5,
+              "protoName": "voc_state_valid",
+              "options": {
+                "proto3_optional": true
+              }
+            },
+            "vocStateArray": {
+              "type": "fixed64",
+              "id": 6,
+              "protoName": "voc_state_array",
+              "options": {
+                "proto3_optional": true
+              }
+            }
+          }
+        },
+        "XModem": {
+          "fields": {
+            "control": {
+              "type": "Control",
+              "id": 1
+            },
+            "seq": {
+              "type": "uint32",
+              "id": 2
+            },
+            "crc16": {
+              "type": "uint32",
+              "id": 3
+            },
+            "buffer": {
+              "type": "bytes",
+              "id": 4
+            }
+          },
+          "nested": {
+            "Control": {
+              "values": {
+                "NUL": 0,
+                "SOH": 1,
+                "STX": 2,
+                "EOT": 4,
+                "ACK": 6,
+                "NAK": 21,
+                "CAN": 24,
+                "CTRLZ": 26
+              }
+            }
+          }
+        },
+        "MonitorAssistTelemetry": {
+          "fields": {
+            "timestamp": {
+              "type": "uint32",
+              "id": 1
+            },
+            "heartRate": {
+              "type": "uint32",
+              "id": 2,
+              "protoName": "heart_rate"
+            },
+            "lat": {
+              "type": "int32",
+              "id": 3
+            },
+            "lon": {
+              "type": "int32",
+              "id": 4
+            },
+            "assistFlags": {
+              "type": "uint32",
+              "id": 5,
+              "protoName": "assist_flags"
+            }
+          }
+        }
+      }
+    }
+  }
+}
