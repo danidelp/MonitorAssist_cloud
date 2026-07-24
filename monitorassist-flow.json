@@ -8,9 +8,125 @@
         "env": []
     },
     {
+        "id": "group_geofence",
+        "type": "group",
+        "z": "fc471a747452251f",
+        "name": "Geofencing MonitorAssist",
+        "style": {
+            "stroke": "#009688",
+            "fill": "#e0f2f1",
+            "label": true
+        },
+        "nodes": [
+            "wm_in",
+            "switch_action",
+            "func_save",
+            "influx_out_geo",
+            "func_load",
+            "influx_in_geo",
+            "wm_out",
+            "4cd9d0b35af5b308",
+            "efb76c086e381f35",
+            "305f245109dc5f66",
+            "119760a7789d7f51",
+            "bb61ee4fb9e24401",
+            "influx_in_positions",
+            "func_restore_markers",
+            "386880a7e65ad427",
+            "6a3e6c10cf822de2",
+            "aa0e93cac117c2e6",
+            "d74787ab0ae6d3e4"
+        ],
+        "x": 54,
+        "y": 799,
+        "w": 1572,
+        "h": 588
+    },
+    {
+        "id": "cb2c1686733fd3aa",
+        "type": "group",
+        "z": "fc471a747452251f",
+        "name": "Recibir mensajes Lora-MQTT",
+        "style": {
+            "label": true,
+            "stroke": "#0070c0",
+            "fill": "#bfdbef"
+        },
+        "nodes": [
+            "284ec2f88f3ce746",
+            "967b3f490ca01866",
+            "4cb7a25e00e4077f",
+            "c80d4d1fee7acc8d",
+            "779cea60ac9a4e25",
+            "f33186ec44b445fc",
+            "591baf10cca2235b",
+            "f4f1cf7b6c325d96",
+            "a0af3288acb4b66d",
+            "73ea7cd8e68d4643",
+            "d65e8aabba7e1d8b",
+            "07d83842bd9d3298",
+            "7d5eab758a90cbc8",
+            "b3d888b7e7be5235",
+            "287fb43b5116e801",
+            "debug_formateado",
+            "81e1495acdc82d8d",
+            "65c6e1c25b0c0aef",
+            "12c05fc133ac140f",
+            "5bd728557e156975",
+            "2277f1bef23dec2b"
+        ],
+        "x": 95,
+        "y": 99,
+        "w": 1851,
+        "h": 564
+    },
+    {
+        "id": "6a3e6c10cf822de2",
+        "type": "group",
+        "z": "fc471a747452251f",
+        "g": "group_geofence",
+        "name": "Get SelectedNode from Grafana",
+        "style": {
+            "stroke": "#92d04f",
+            "fill": "#addb7b",
+            "label": true
+        },
+        "nodes": [
+            "http_in_webhook",
+            "func_webhook_cache",
+            "http_out_webhook"
+        ],
+        "x": 94,
+        "y": 1179,
+        "w": 812,
+        "h": 82
+    },
+    {
+        "id": "d74787ab0ae6d3e4",
+        "type": "group",
+        "z": "fc471a747452251f",
+        "g": "group_geofence",
+        "name": "Delete Geofence of a Node in Grafana",
+        "style": {
+            "stroke": "#92d04f",
+            "fill": "#addb7b",
+            "label": true
+        },
+        "nodes": [
+            "22eb5dd93fa11f1e",
+            "198550c00efe5eb9",
+            "ec4704a62764fa6c"
+        ],
+        "x": 94,
+        "y": 1279,
+        "w": 932,
+        "h": 82
+    },
+    {
         "id": "284ec2f88f3ce746",
         "type": "decode",
         "z": "fc471a747452251f",
+        "g": "cb2c1686733fd3aa",
         "name": "decode Protobuf",
         "protofile": "a0d4288141f6a629",
         "protoType": "meshtastic.ServiceEnvelope",
@@ -28,6 +144,7 @@
         "id": "967b3f490ca01866",
         "type": "debug",
         "z": "fc471a747452251f",
+        "g": "cb2c1686733fd3aa",
         "name": "channelId",
         "active": true,
         "tosidebar": true,
@@ -45,6 +162,7 @@
         "id": "4cb7a25e00e4077f",
         "type": "debug",
         "z": "fc471a747452251f",
+        "g": "cb2c1686733fd3aa",
         "name": "gatewayId",
         "active": true,
         "tosidebar": true,
@@ -62,6 +180,7 @@
         "id": "c80d4d1fee7acc8d",
         "type": "debug",
         "z": "fc471a747452251f",
+        "g": "cb2c1686733fd3aa",
         "name": "entire payload",
         "active": true,
         "tosidebar": true,
@@ -89,9 +208,11 @@
         "id": "779cea60ac9a4e25",
         "type": "function",
         "z": "fc471a747452251f",
+        "g": "cb2c1686733fd3aa",
         "name": "function get the nested payload as base64",
-        "func": "msg.payload = msg.payload.packet.decoded.payload;\n\nlet bufferObj = Buffer.from(msg.payload, \"base64\");\n//let decodedString = bufferObj.toString(\"hex\");\nmsg.payload = bufferObj;\nmsg.topic=\"\";\n//if you don't zero out the protubufTopic it will try to\n//decode it as part of the mqtt service envelope instead\n//of two-stage decoding\nmsg.protobufType=null;\n\nreturn msg;",
+        "func": "\nmsg.meta = {\n    fromNode: \"!\" + msg.payload.packet.from.toString(16), // en hexadecimal\n    gatewayId: msg.payload.gatewayId,\n    channelId: msg.payload.channelId,\n    rssi: msg.payload.packet.rxRssi,\n    snr: msg.payload.packet.rxSnr,\n    rxTime: msg.payload.packet.rxTime\n};\n\nmsg.payload = msg.payload.packet.decoded.payload;\n\nlet bufferObj = Buffer.from(msg.payload, \"base64\");\n//let decodedString = bufferObj.toString(\"hex\");\nmsg.payload = bufferObj;\nmsg.topic=\"\";\n//if you don't zero out the protubufTopic it will try to\n//decode it as part of the mqtt service envelope instead\n//of two-stage decoding\nmsg.protobufType=null;\n\nreturn msg;",
         "outputs": 1,
+        "timeout": "",
         "noerr": 0,
         "initialize": "",
         "finalize": "",
@@ -109,6 +230,7 @@
         "id": "f33186ec44b445fc",
         "type": "debug",
         "z": "fc471a747452251f",
+        "g": "cb2c1686733fd3aa",
         "name": "portnum",
         "active": true,
         "tosidebar": true,
@@ -126,6 +248,7 @@
         "id": "591baf10cca2235b",
         "type": "debug",
         "z": "fc471a747452251f",
+        "g": "cb2c1686733fd3aa",
         "name": "nested payload",
         "active": true,
         "tosidebar": true,
@@ -143,11 +266,12 @@
         "id": "f4f1cf7b6c325d96",
         "type": "mqtt in",
         "z": "fc471a747452251f",
+        "g": "cb2c1686733fd3aa",
         "name": "Get MSGs from Broker",
-        "topic": "MonitorAssist/2/e/+/#",
+        "topic": "#",
         "qos": "2",
         "datatype": "buffer",
-        "broker": "42a646a018c500f6",
+        "broker": "20305b28a959a717",
         "nl": false,
         "rap": true,
         "rh": 0,
@@ -156,7 +280,8 @@
         "y": 262,
         "wires": [
             [
-                "284ec2f88f3ce746"
+                "284ec2f88f3ce746",
+                "65c6e1c25b0c0aef"
             ]
         ]
     },
@@ -164,6 +289,7 @@
         "id": "a0af3288acb4b66d",
         "type": "switch",
         "z": "fc471a747452251f",
+        "g": "cb2c1686733fd3aa",
         "name": "manual decoding of nested message from PRIVATE_APP portnum",
         "property": "payload.packet.decoded.portnum",
         "propertyType": "msg",
@@ -189,6 +315,7 @@
         "id": "73ea7cd8e68d4643",
         "type": "decode",
         "z": "fc471a747452251f",
+        "g": "cb2c1686733fd3aa",
         "name": "decode MonitorAssist Protobuf",
         "protofile": "a0d4288141f6a629",
         "protoType": "meshtastic.MonitorAssistTelemetry",
@@ -205,6 +332,7 @@
         "id": "d65e8aabba7e1d8b",
         "type": "debug",
         "z": "fc471a747452251f",
+        "g": "cb2c1686733fd3aa",
         "name": "MonitorAssist decoded",
         "active": true,
         "tosidebar": true,
@@ -222,6 +350,7 @@
         "id": "07d83842bd9d3298",
         "type": "function",
         "z": "fc471a747452251f",
+        "g": "cb2c1686733fd3aa",
         "name": "Split Decoded 1",
         "func": "var channelId = { payload: msg.payload.channelId};\nvar gatewayId = { payload: msg.payload.gatewayId};\nvar portnum = { payload: msg.payload.packet.decoded.portnum};\nvar fr= {payload: \"!\" + msg.payload.packet.from.toString(16)};\nvar to = {payload:\"!\"+ msg.payload.packet.to.toString(16)};\n\nreturn [channelId, gatewayId, portnum, fr, to ];",
         "outputs": 5,
@@ -254,6 +383,7 @@
         "id": "7d5eab758a90cbc8",
         "type": "debug",
         "z": "fc471a747452251f",
+        "g": "cb2c1686733fd3aa",
         "name": "from",
         "active": true,
         "tosidebar": true,
@@ -271,6 +401,7 @@
         "id": "b3d888b7e7be5235",
         "type": "debug",
         "z": "fc471a747452251f",
+        "g": "cb2c1686733fd3aa",
         "name": "to",
         "active": true,
         "tosidebar": true,
@@ -288,19 +419,20 @@
         "id": "287fb43b5116e801",
         "type": "function",
         "z": "fc471a747452251f",
-        "name": "Formateador TFM",
-        "func": "var nuevoMsg = {};\n\n// Interpretar flags\nvar state = \"Desconocido\";\nswitch (msg.payload.assistFlags) {\n    case 0: state = \"Normal\"; break;\n    case 1: state = \"Alerta Caida\"; break;\n    case 2: state = \"Alerta Pulso\"; break;\n}\nmsg.payload.assistState = state;\n\n// Fecha\nvar fecha = new Date(msg.payload.timestamp * 1000);\nmsg.payload.spainDate = fecha.toLocaleString('es-ES', { timeZone: 'Europe/Madrid' });\n\nif (msg.payload.lat && msg.payload.lon) {\n    msg.payload.latitudDecimal = msg.payload.lat / 10000000;\n    msg.payload.longitudDecimal = msg.payload.lon / 10000000;\n}\n\nreturn msg;",
+        "g": "cb2c1686733fd3aa",
+        "name": "Format MonitorAssistTelemetry",
+        "func": "\n// Guardar las variables de la cabecera que nos hacen falta\nmsg.payload.fromNode = msg.meta.fromNode || \"Desconocido\";\nmsg.payload.gatewayId = msg.meta.gatewayId || \"Desconocido\";\nmsg.payload.channelId = msg.meta.channelId || \"Desconocido\";\nmsg.payload.rssi = msg.meta.rssi || 0;\nmsg.payload.snr = msg.meta.snr || 0;\nmsg.payload.rxTime = msg.meta.rxTime || 0;\n\n// Interpretar flags. \n// Protobuf omite los 0 para ahorrar memoria. Detectar el vacio y poner 0\nvar state = \"Desconocido\";\nlet flgs = msg.payload.assistFlags || 0;\nswitch (flgs) {\n    case 0: state = \"Normal\"; break;\n    case 1: state = \"Alerta Caida\"; break;\n    case 2: state = \"Alerta Pulso\"; break;\n}\nmsg.payload.assistState = state;\n\n// Poner Fecha en modo legible\nvar fecha = new Date(msg.payload.timestamp * 1000);\nmsg.payload.spainDate = fecha.toLocaleString('es-ES', { timeZone: 'Europe/Madrid' });\n\n// Convertir latitud y longitud\nif (msg.payload.lat && msg.payload.lon) {\n    msg.payload.lat = msg.payload.lat / 10000000;\n    msg.payload.lon = msg.payload.lon / 10000000;\n}\n\n// Agrupar datos por tags (filtros) y fields (valores) para influxdb\nlet tags = {\n    fromNode: msg.payload.fromNode, \n    gatewayId: msg.payload.gatewayId,\n    channelId: msg.payload.channelId,\n    assistState: msg.payload.assistState,\n};\n\nlet fields = {\n    heartRate: msg.payload.heartRate ,\n    latitud: msg.payload.lat,\n    longitud: msg.payload.lon,\n    assistFlags: flgs,\n    rssi: msg.payload.rssi,\n    snr: msg.payload.snr,\n    timestamp: msg.payload.timestamp,\n    rxTime: msg.payload.rxTime,\n    spaindate: msg.payload.spainDate\n};\n\nmsg.payload = [fields, tags];\n\nreturn msg;",
         "outputs": 1,
         "timeout": "",
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1110,
+        "x": 1150,
         "y": 540,
         "wires": [
             [
-                "debug_formateado"
+                "5bd728557e156975"
             ]
         ]
     },
@@ -308,7 +440,256 @@
         "id": "debug_formateado",
         "type": "debug",
         "z": "fc471a747452251f",
-        "name": "Telemetría para AWS",
+        "g": "cb2c1686733fd3aa",
+        "name": "JSON Telemetry for Influx",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1770,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "81e1495acdc82d8d",
+        "type": "influxdb out",
+        "z": "fc471a747452251f",
+        "g": "cb2c1686733fd3aa",
+        "influxdb": "02ce73ebf11a03f3",
+        "name": "Insert messages into InfluxDB",
+        "measurement": "AssistNodes",
+        "precision": "",
+        "retentionPolicy": "",
+        "database": "database",
+        "precisionV18FluxV20": "s",
+        "retentionPolicyV18Flux": "",
+        "org": "MonitorAssist",
+        "bucket": "MonitorAssistMessages",
+        "x": 1790,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "65c6e1c25b0c0aef",
+        "type": "debug",
+        "z": "fc471a747452251f",
+        "g": "cb2c1686733fd3aa",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 220,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "12c05fc133ac140f",
+        "type": "inject",
+        "z": "fc471a747452251f",
+        "g": "cb2c1686733fd3aa",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "[{\"heartRate\":145,\"latitud\":36.778606,\"longitud\":-4.100418,\"assistFlags\":0,\"rssi\":-16,\"snr\":6.25,\"timestamp\":1784668465,\"rxTime\":1784668464,\"spaindate\":\"22/7/2026, 20:41:40\"},{\"fromNode\":\"!A1b2C3d4\",\"gatewayId\":\"!efgh5678\",\"channelId\":\"AssistChann\",\"assistState\":\"Normal\"}]",
+        "payloadType": "json",
+        "x": 1570,
+        "y": 380,
+        "wires": [
+            [
+                "81e1495acdc82d8d"
+            ]
+        ]
+    },
+    {
+        "id": "wm_in",
+        "type": "worldmap in",
+        "z": "fc471a747452251f",
+        "g": "group_geofence",
+        "name": "Map Events",
+        "path": "/worldmap",
+        "events": "connect,disconnect,point,draw,layer,bounds,files,other",
+        "x": 190,
+        "y": 940,
+        "wires": [
+            [
+                "switch_action",
+                "aa0e93cac117c2e6"
+            ]
+        ]
+    },
+    {
+        "id": "switch_action",
+        "type": "switch",
+        "z": "fc471a747452251f",
+        "g": "group_geofence",
+        "name": "Draw or Connect?",
+        "property": "payload.action",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "draw",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "connected",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 390,
+        "y": 940,
+        "wires": [
+            [
+                "func_save",
+                "efb76c086e381f35"
+            ],
+            [
+                "305f245109dc5f66",
+                "386880a7e65ad427"
+            ]
+        ]
+    },
+    {
+        "id": "func_save",
+        "type": "function",
+        "z": "fc471a747452251f",
+        "g": "group_geofence",
+        "name": "Format to InfluxDB",
+        "func": "let t = msg.payload.type;\n\nif (t === \"Polygon\" || t === \"Rectangle\" || t === \"Circle\") {\n    // MAGIA: Cogemos el nombre de la memoria del píxel en vez de la alerta emergente\n    let nodeId = global.get(\"active_grafana_node\");\n    if (!nodeId) nodeId = msg.payload.name; \n    \n    let geo_data = { type: t };\n    if (t === \"Polygon\" || t === \"Rectangle\") {\n        geo_data.area = msg.payload.area;\n    } else if (t === \"Circle\") {\n        geo_data.lat = msg.payload.lat;\n        geo_data.lon = msg.payload.lon;\n        geo_data.radius = msg.payload.radius;\n    }\n    \n    let cache = global.get(\"geofences\") || {};\n    cache[nodeId] = {\n        type: t.toLowerCase(), area: geo_data.area, lat: geo_data.lat,\n        lon: geo_data.lon, radius: geo_data.radius\n    };\n    global.set(\"geofences\", cache);\n    \n    msg.payload = [\n        { polygon_json: JSON.stringify(geo_data) },\n        { nodeId: nodeId } // CAMBIADO EL TAG A nodeId\n    ];\n    return msg;\n}\nreturn null;\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 890,
+        "y": 920,
+        "wires": [
+            [
+                "influx_out_geo",
+                "4cd9d0b35af5b308"
+            ]
+        ]
+    },
+    {
+        "id": "influx_out_geo",
+        "type": "influxdb out",
+        "z": "fc471a747452251f",
+        "g": "group_geofence",
+        "influxdb": "02ce73ebf11a03f3",
+        "name": "Save Geofence",
+        "measurement": "safe_zones",
+        "precision": "",
+        "retentionPolicy": "",
+        "database": "database",
+        "precisionV18FluxV20": "ms",
+        "retentionPolicyV18Flux": "",
+        "org": "MonitorAssist",
+        "bucket": "Geofences",
+        "x": 1160,
+        "y": 920,
+        "wires": []
+    },
+    {
+        "id": "influx_in_geo",
+        "type": "influxdb in",
+        "z": "fc471a747452251f",
+        "g": "group_geofence",
+        "influxdb": "02ce73ebf11a03f3",
+        "name": "Load All Geofences",
+        "query": "from(bucket: \"Geofences\")\n  |> range(start: -1y)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"safe_zones\")\n  |> last()",
+        "rawOutput": false,
+        "precision": "",
+        "retentionPolicy": "",
+        "org": "MonitorAssist",
+        "x": 890,
+        "y": 1000,
+        "wires": [
+            [
+                "func_load",
+                "119760a7789d7f51"
+            ]
+        ]
+    },
+    {
+        "id": "func_load",
+        "type": "function",
+        "z": "fc471a747452251f",
+        "g": "group_geofence",
+        "name": "Restore to Map",
+        "func": "let activeNode = global.get(\"active_grafana_node\");\nlet msgs = [];\nlet cache = {};\n\nmsgs.push({ payload: { action:\"addlayer\", name:\"drawing\" } });\n\nif (Array.isArray(msg.payload)) {\n    msg.payload.forEach(row => {\n        if (row._field === \"polygon_json\" && row._value) {\n            let geo = JSON.parse(row._value);\n            let ownerId = row.nodeId; \n            \n            if (geo && geo.type) {\n                cache[ownerId] = {\n                    type: geo.type.toLowerCase(), area: geo.area, lat: geo.lat,\n                    lon: geo.lon, radius: geo.radius\n                };\n                \n                if (ownerId === activeNode) {\n                    // Si es el nodo activo, lo PINTAMOS\n                    let mapObj = {\n                        name: ownerId,\n                        type: geo.type.toLowerCase(),\n                        color: \"#00FF00\", fillColor: \"#00FF00\", fillOpacity: 0.4,\n                        layer: ownerId\n                    };\n                    if (geo.type === \"Polygon\" || geo.type === \"Rectangle\") mapObj.area = geo.area;\n                    else if (geo.type === \"Circle\") { mapObj.lat = geo.lat; mapObj.lon = geo.lon; mapObj.radius = geo.radius; }\n                    msgs.push({ payload: mapObj });\n                } else {\n                    // Si NO es el activo, ordenamos al mapa que lo BORRE de su memoria\n                    msgs.push({ payload: { name: ownerId, deleted: true } });\n                    msgs.push({ payload: { command: { map: { delete: [ownerId] } } } });\n                }\n            }\n        }\n    });\n}\nglobal.set(\"geofences\", cache);\nreturn [msgs];\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1240,
+        "y": 1000,
+        "wires": [
+            [
+                "wm_out",
+                "bb61ee4fb9e24401"
+            ]
+        ]
+    },
+    {
+        "id": "wm_out",
+        "type": "worldmap",
+        "z": "fc471a747452251f",
+        "g": "group_geofence",
+        "name": "Update Map",
+        "lat": "40.416728",
+        "lon": "-3.703571",
+        "zoom": "7",
+        "layer": "OSMC",
+        "cluster": "",
+        "maxage": "",
+        "usermenu": "show",
+        "layers": "show",
+        "panit": "false",
+        "panlock": "false",
+        "zoomlock": "false",
+        "hiderightclick": "false",
+        "coords": "none",
+        "allowFileDrop": "false",
+        "path": "",
+        "overlist": "DR",
+        "maplist": "OSMC",
+        "mapname": "",
+        "mapurl": "",
+        "mapopt": "",
+        "mapwms": false,
+        "x": 1490,
+        "y": 1000,
+        "wires": []
+    },
+    {
+        "id": "4cd9d0b35af5b308",
+        "type": "debug",
+        "z": "fc471a747452251f",
+        "g": "group_geofence",
+        "name": "debug influx data",
         "active": true,
         "tosidebar": true,
         "console": false,
@@ -317,9 +698,339 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 1340,
-        "y": 540,
+        "x": 870,
+        "y": 840,
         "wires": []
+    },
+    {
+        "id": "efb76c086e381f35",
+        "type": "debug",
+        "z": "fc471a747452251f",
+        "g": "group_geofence",
+        "name": "debug draw action",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 370,
+        "y": 860,
+        "wires": []
+    },
+    {
+        "id": "305f245109dc5f66",
+        "type": "debug",
+        "z": "fc471a747452251f",
+        "g": "group_geofence",
+        "name": "debug connect action",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 380,
+        "y": 1020,
+        "wires": []
+    },
+    {
+        "id": "119760a7789d7f51",
+        "type": "debug",
+        "z": "fc471a747452251f",
+        "g": "group_geofence",
+        "name": "debug geofences from influx",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1160,
+        "y": 1060,
+        "wires": []
+    },
+    {
+        "id": "bb61ee4fb9e24401",
+        "type": "debug",
+        "z": "fc471a747452251f",
+        "g": "group_geofence",
+        "name": "debug geocords to map",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1470,
+        "y": 1060,
+        "wires": []
+    },
+    {
+        "id": "http_in_webhook",
+        "type": "http in",
+        "z": "fc471a747452251f",
+        "g": "6a3e6c10cf822de2",
+        "name": "Get SelectedNode from Grafana",
+        "url": "/set-active-node",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 250,
+        "y": 1220,
+        "wires": [
+            [
+                "func_webhook_cache"
+            ]
+        ]
+    },
+    {
+        "id": "func_webhook_cache",
+        "type": "function",
+        "z": "fc471a747452251f",
+        "g": "6a3e6c10cf822de2",
+        "name": "Cache Active Node",
+        "func": "if (msg.payload.node) {\n    // El píxel de Grafana nos chiva el nodo y lo memorizamos\n    global.set(\"active_grafana_node\", msg.payload.node);\n}\nmsg.payload = \"OK\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 530,
+        "y": 1220,
+        "wires": [
+            [
+                "http_out_webhook"
+            ]
+        ]
+    },
+    {
+        "id": "http_out_webhook",
+        "type": "http response",
+        "z": "fc471a747452251f",
+        "g": "6a3e6c10cf822de2",
+        "name": "OK to SelectedNode",
+        "statusCode": "200",
+        "headers": {},
+        "x": 780,
+        "y": 1220,
+        "wires": []
+    },
+    {
+        "id": "func_map_marker",
+        "type": "function",
+        "z": "fc471a747452251f",
+        "name": "Format Map Marker",
+        "func": "let fields = msg.payload[0];\nlet tags = msg.payload[1];\n\nif (fields.latitud && fields.longitud) {\n    // CONVENIO DE COLORES\n    let statusColor = \"green\";\n    if (fields.assistFlags === 1) statusColor = \"red\";\n    else if (fields.assistFlags === 2) statusColor = \"orange\";\n    else if (fields.assistFlags === 3) statusColor = \"purple\";\n\n    msg.payload = {\n        name: tags.fromNode,\n        lat: fields.latitud,\n        lon: fields.longitud,\n        layer: tags.fromNode,\n        icon: \"user\",\n        iconColor: statusColor\n    };\n    return msg;\n}\nreturn null;\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1730,
+        "y": 720,
+        "wires": [
+            [
+                "wm_out"
+            ]
+        ]
+    },
+    {
+        "id": "influx_in_positions",
+        "type": "influxdb in",
+        "z": "fc471a747452251f",
+        "g": "group_geofence",
+        "influxdb": "02ce73ebf11a03f3",
+        "name": "Load Last Positions",
+        "query": "from(bucket: \"MonitorAssistMessages\")\n  |> range(start: -7d)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"AssistNodes\")\n  |> filter(fn: (r) => r[\"_field\"] == \"latitud\" or r[\"_field\"] == \"longitud\" or r[\"_field\"] == \"assistFlags\")\n  |> group(columns: [\"fromNode\", \"_field\"])\n  |> last()\n  |> pivot(rowKey:[\"fromNode\"], columnKey: [\"_field\"], valueColumn: \"_value\")",
+        "rawOutput": false,
+        "precision": "",
+        "retentionPolicy": "",
+        "org": "MonitorAssist",
+        "x": 870,
+        "y": 1080,
+        "wires": [
+            [
+                "func_restore_markers"
+            ]
+        ]
+    },
+    {
+        "id": "func_restore_markers",
+        "type": "function",
+        "z": "fc471a747452251f",
+        "g": "group_geofence",
+        "name": "Restore Markers",
+        "func": "let activeNode = global.get(\"active_grafana_node\");\nlet msgs = [];\n\nif (Array.isArray(msg.payload)) {\n    msg.payload.forEach(row => {\n        if (row.latitud && row.longitud) {\n            if (row.fromNode === activeNode) {\n                \n                // CONVENIO DE COLORES\n                let statusColor = \"green\"; // Por defecto Normal (0)\n                if (row.assistFlags === 1) statusColor = \"red\"; // Caída\n                else if (row.assistFlags === 2) statusColor = \"orange\"; // Pulso (pongo orange porque el yellow casi no se ve sobre fondo blanco, pero siéntete libre de cambiarlo)\n                else if (row.assistFlags === 3) statusColor = \"purple\"; // Fuga de Geofencing\n                \n                msgs.push({ payload: { command: { lat: row.latitud, lon: row.longitud, zoom: 16 } } });\n                \n                msgs.push({\n                    payload: {\n                        name: row.fromNode,\n                        lat: row.latitud,\n                        lon: row.longitud,\n                        layer: row.fromNode,\n                        icon: \"user\",\n                        iconColor: statusColor\n                    }\n                });\n            } else {\n                msgs.push({ payload: { name: row.fromNode, deleted: true } });\n                msgs.push({ payload: { command: { map: { delete: [row.fromNode] } } } });\n            }\n        }\n    });\n}\nreturn [msgs];\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1180,
+        "y": 1120,
+        "wires": [
+            [
+                "wm_out"
+            ]
+        ]
+    },
+    {
+        "id": "386880a7e65ad427",
+        "type": "delay",
+        "z": "fc471a747452251f",
+        "g": "group_geofence",
+        "name": "Delay connected event",
+        "pauseType": "delay",
+        "timeout": "500",
+        "timeoutUnits": "milliseconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 640,
+        "y": 1000,
+        "wires": [
+            [
+                "influx_in_geo",
+                "influx_in_positions"
+            ]
+        ]
+    },
+    {
+        "id": "5bd728557e156975",
+        "type": "function",
+        "z": "fc471a747452251f",
+        "g": "cb2c1686733fd3aa",
+        "name": "Evaluate Geofence",
+        "func": "// Recuperamos las zonas de seguridad de la memoria RAM\nlet geofences = global.get(\"geofences\") || {};\n\nlet tags = msg.payload[1];\nlet fields = msg.payload[0];\nlet nodeId = tags.fromNode;\n\n// Si el nodo tiene coordenadas Y tiene una zona segura dibujada\nif (fields.latitud && fields.longitud && geofences[nodeId]) {\n    let geo = geofences[nodeId];\n    let isInside = false;\n    let lat = fields.latitud;\n    let lon = fields.longitud;\n\n    if (geo.type === \"polygon\" || geo.type === \"rectangle\") {\n        // Algoritmo: Ray-casting Point-in-Polygon\n        let vs = geo.area;\n        for (let i = 0, j = vs.length - 1; i < vs.length; j = i++) {\n            let xi = vs[i].lng, yi = vs[i].lat;\n            let xj = vs[j].lng, yj = vs[j].lat;\n            let intersect = ((yi > lat) !== (yj > lat))\n                && (lon < (xj - xi) * (lat - yi) / (yj - yi) + xi);\n            if (intersect) isInside = !isInside;\n        }\n    } else if (geo.type === \"circle\") {\n        // Algoritmo: Fórmula de Haversine (Distancia GPS)\n        let R = 6371000; // Radio de la Tierra en metros\n        let dLat = (geo.lat - lat) * Math.PI / 180;\n        let dLon = (geo.lon - lon) * Math.PI / 180;\n        let a = Math.sin(dLat/2) * Math.sin(dLat/2) +\n                Math.cos(lat * Math.PI / 180) * Math.cos(geo.lat * Math.PI / 180) *\n                Math.sin(dLon/2) * Math.sin(dLon/2);\n        let c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));\n        let distanceInMeters = R * c;\n        \n        if (distanceInMeters <= geo.radius) isInside = true;\n    }\n\n    // Si está fuera de la zona segura, machacamos los flags antes de guardarlos\n    if (!isInside) {\n        fields.assistFlags = 3; \n        tags.assistState = \"ALERTA: Fuga de Zona Segura\";\n    }\n}\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1450,
+        "y": 540,
+        "wires": [
+            [
+                "debug_formateado",
+                "func_map_marker",
+                "81e1495acdc82d8d"
+            ]
+        ]
+    },
+    {
+        "id": "2277f1bef23dec2b",
+        "type": "inject",
+        "z": "fc471a747452251f",
+        "g": "cb2c1686733fd3aa",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "[{\"heartRate\":145,\"latitud\":36.778606,\"longitud\":-4.100418,\"assistFlags\":0,\"rssi\":-16,\"snr\":6.25,\"timestamp\":1784668465,\"rxTime\":1784668464,\"spaindate\":\"22/7/2026, 20:41:40\"},{\"fromNode\":\"!A1b2C3d4\",\"gatewayId\":\"!efgh5678\",\"channelId\":\"AssistChann\",\"assistState\":\"Normal\"}]",
+        "payloadType": "json",
+        "x": 1230,
+        "y": 480,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "aa0e93cac117c2e6",
+        "type": "debug",
+        "z": "fc471a747452251f",
+        "g": "group_geofence",
+        "name": "mapevents",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 150,
+        "y": 1020,
+        "wires": []
+    },
+    {
+        "id": "22eb5dd93fa11f1e",
+        "type": "http in",
+        "z": "fc471a747452251f",
+        "g": "d74787ab0ae6d3e4",
+        "name": "Delete Geofence from Grafana",
+        "url": "/delete-geofence",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 250,
+        "y": 1320,
+        "wires": [
+            [
+                "ec4704a62764fa6c"
+            ]
+        ]
+    },
+    {
+        "id": "198550c00efe5eb9",
+        "type": "http response",
+        "z": "fc471a747452251f",
+        "g": "d74787ab0ae6d3e4",
+        "name": "Ok to Delete Geofence",
+        "statusCode": "200",
+        "headers": {},
+        "x": 900,
+        "y": 1320,
+        "wires": []
+    },
+    {
+        "id": "ec4704a62764fa6c",
+        "type": "function",
+        "z": "fc471a747452251f",
+        "g": "d74787ab0ae6d3e4",
+        "name": "Delete Geofence of SelectedNode",
+        "func": "let nodeId = msg.req.query.node;\n\nif (nodeId) {\n    let cache = global.get(\"geofences\") || {};\n    if (cache[nodeId]) {\n        delete cache[nodeId];\n        global.set(\"geofences\", cache);\n    }\n    \n    // Borrarlo en InfluxDB\n    msg.payload = [\n        { polygon_json: \"{}\" }, \n        { nodeId: nodeId }\n    ];\n}\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 600,
+        "y": 1320,
+        "wires": [
+            [
+                "198550c00efe5eb9",
+                "influx_out_geo"
+            ]
+        ]
     },
     {
         "id": "a0d4288141f6a629",
@@ -329,10 +1040,10 @@
         "keepCase": false
     },
     {
-        "id": "42a646a018c500f6",
+        "id": "20305b28a959a717",
         "type": "mqtt-broker",
-        "name": "",
-        "broker": "host.docker.internal",
+        "name": "mosquitto",
+        "broker": "mosquitto",
         "port": 1883,
         "clientid": "",
         "autoConnect": true,
@@ -360,11 +1071,28 @@
         "sessionExpiry": ""
     },
     {
-        "id": "02962a501e722165",
+        "id": "02ce73ebf11a03f3",
+        "type": "influxdb",
+        "hostname": "127.0.0.1",
+        "port": 8086,
+        "protocol": "http",
+        "database": "database",
+        "name": "InfluxDB",
+        "usetls": false,
+        "tls": "",
+        "influxdbVersion": "2.0",
+        "url": "http://influxdb:8086",
+        "timeout": 10,
+        "rejectUnauthorized": true
+    },
+    {
+        "id": "01fccd13c9a09ad3",
         "type": "global-config",
         "env": [],
         "modules": {
-            "node-red-contrib-protobuf": "1.1.2"
+            "node-red-contrib-protobuf": "1.1.2",
+            "node-red-contrib-influxdb": "0.7.0",
+            "node-red-contrib-web-worldmap": "5.8.1"
         }
     }
 ]

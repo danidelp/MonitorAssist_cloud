@@ -1,0 +1,418 @@
+{
+  "apiVersion": "dashboard.grafana.app/v2",
+  "kind": "Dashboard",
+  "metadata": {
+    "name": "adzzzs6",
+    "namespace": "default",
+    "uid": "2043e6dc-9fdc-41ac-a0a9-17f75924c479",
+    "resourceVersion": "1784912597216002",
+    "generation": 41,
+    "creationTimestamp": "2026-07-21T21:23:09Z",
+    "labels": {
+      "grafana.app/deprecatedInternalID": "3188585643843584"
+    },
+    "annotations": {
+      "grafana.app/createdBy": "user:cfslyndldksu8f",
+      "grafana.app/folder": "",
+      "grafana.app/saved-from-ui": "Grafana v13.1.0 (b309c9bb3b)",
+      "grafana.app/updatedBy": "user:cfslyndldksu8f",
+      "grafana.app/updatedTimestamp": "2026-07-24T17:03:17Z"
+    }
+  },
+  "spec": {
+    "annotations": [
+      {
+        "kind": "AnnotationQuery",
+        "spec": {
+          "query": {
+            "kind": "DataQuery",
+            "group": "grafana",
+            "version": "v0",
+            "datasource": {
+              "name": "-- Grafana --"
+            },
+            "spec": {}
+          },
+          "enable": true,
+          "hide": true,
+          "iconColor": "rgba(0, 211, 255, 1)",
+          "name": "Annotations & Alerts",
+          "builtIn": true
+        }
+      }
+    ],
+    "cursorSync": "Off",
+    "editable": true,
+    "elements": {
+      "panel-1": {
+        "kind": "Panel",
+        "spec": {
+          "id": 1,
+          "title": "HeartRate",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "influxdb",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "efspjk0o7fri8d"
+                      },
+                      "spec": {
+                        "query": "from(bucket: \"MonitorAssistMessages\") \r\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop) \r\n  |> filter(fn: (r) => r[\"_measurement\"] == \"AssistNodes\") \r\n  |> filter(fn: (r) => r[\"_field\"] == \"heartRate\") \r\n  |> filter(fn: (r) => r[\"fromNode\"] == \"${SelectedNode}\")\r\n  |> keep(columns: [\"_time\", \"_value\", \"fromNode\", \"_field\", \"_measurement\"])\r\n"
+                      }
+                    },
+                    "refId": "getHRSelectedNode",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "timeseries",
+            "version": "13.1.0",
+            "spec": {
+              "options": {
+                "annotations": {
+                  "clustering": -1,
+                  "multiLane": false
+                },
+                "legend": {
+                  "calcs": [],
+                  "displayMode": "list",
+                  "enableFacetedFilter": false,
+                  "overflow": "ellipsis",
+                  "placement": "bottom",
+                  "showLegend": true
+                },
+                "tooltip": {
+                  "hideZeros": false,
+                  "mode": "single",
+                  "sort": "none"
+                }
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "palette-classic"
+                  },
+                  "custom": {
+                    "axisBorderShow": false,
+                    "axisCenteredZero": false,
+                    "axisColorMode": "text",
+                    "axisLabel": "",
+                    "axisPlacement": "auto",
+                    "barAlignment": 0,
+                    "barWidthFactor": 0.6,
+                    "drawStyle": "line",
+                    "fillOpacity": 0,
+                    "gradientMode": "none",
+                    "hideFrom": {
+                      "legend": false,
+                      "tooltip": false,
+                      "viz": false
+                    },
+                    "insertNulls": false,
+                    "lineInterpolation": "linear",
+                    "lineWidth": 1,
+                    "pointSize": 5,
+                    "scaleDistribution": {
+                      "type": "linear"
+                    },
+                    "showPoints": "auto",
+                    "showValues": false,
+                    "spanNulls": false,
+                    "stacking": {
+                      "group": "A",
+                      "mode": "none"
+                    },
+                    "thresholdsStyle": {
+                      "mode": "off"
+                    }
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-2": {
+        "kind": "Panel",
+        "spec": {
+          "id": 2,
+          "title": "Air Times",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "influxdb",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "efspjk0o7fri8d"
+                      },
+                      "spec": {
+                        "query": "from(bucket: \"MonitorAssistMessages\")\r\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |> filter(fn: (r) => r[\"_measurement\"] == \"AssistNodes\")\r\n  // Filtrar los timestamps de \r\n  |> filter(fn: (r) => r[\"_field\"] == \"timestampOrigen\" or r[\"_field\"] == \"rxTime\")\r\n  |> filter(fn: (r) => r[\"fromNode\"] == \"${SelectedNode}\")\r\n  // 2. Pivotamos la tabla para tenerlos en columnas paralelas\r\n  |> pivot(rowKey:[\"_time\"], columnKey: [\"_field\"], valueColumn: \"_value\")\r\n  // 3. Calculamos la magia matemática\r\n  |> map(fn: (r) => ({\r\n      _time: r._time,\r\n      // Latencia de la Red LoRa/Mesh (Recepción en el Gateway - Creación en la pulsera)\r\n      \"1. Latencia Aire (seg)\": float(v: r.rxTime) - float(v: r.timestampOrigen),\r\n      // Latencia del Backend (Hora real de guardado en la Base de Datos - Recepción en Gateway)\r\n      \"2. Latencia Sistema (seg)\": (float(v: int(v: r._time)) / 1000000000.0) - float(v: r.rxTime)\r\n  }))\r\n"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "state-timeline",
+            "version": "13.1.0",
+            "spec": {
+              "options": {
+                "alignValue": "left",
+                "annotations": {
+                  "clustering": -1,
+                  "multiLane": false
+                },
+                "legend": {
+                  "displayMode": "list",
+                  "overflow": "ellipsis",
+                  "placement": "bottom",
+                  "showLegend": true
+                },
+                "mergeValues": true,
+                "rowHeight": 0.9,
+                "showValue": "auto",
+                "tooltip": {
+                  "hideZeros": false,
+                  "mode": "single",
+                  "sort": "none"
+                }
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  },
+                  "custom": {
+                    "axisPlacement": "auto",
+                    "fillOpacity": 70,
+                    "hideFrom": {
+                      "legend": false,
+                      "tooltip": false,
+                      "viz": false
+                    },
+                    "insertNulls": false,
+                    "lineWidth": 0,
+                    "spanNulls": false
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-4": {
+        "kind": "Panel",
+        "spec": {
+          "id": 4,
+          "title": "Geofence",
+          "description": "Define geofence for node",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "text",
+            "version": "13.1.0",
+            "spec": {
+              "options": {
+                "code": {
+                  "language": "plaintext",
+                  "showLineNumbers": false,
+                  "showMiniMap": false
+                },
+                "content": "# Title\n\n<!-- Hacemos trampa para obtener el nombre del nodo seleccionado usando una imagen invisible -->\n<img src=\"http://localhost:1880/set-active-node?node=${SelectedNode}\" style=\"display:none;\" />\n\n<div style=\"text-align: right; margin-bottom: 8px;\">\n  <button \n    style=\"\n      background: #e24d42; \n      color: white; \n      border: none; \n      padding: 6px 12px; \n      border-radius: 4px; \n      font-weight: bold; \n      cursor: pointer; \n      box-shadow: 0 2px 4px rgba(0,0,0,0.2);\n    \"\n    onclick=\"\n      var img = new Image();\n      img.src = 'http://localhost:1880/delete-geofence?node=${SelectedNode}&t=' + Date.now();\n    \">\n    Borrar Zona Geofence\n  </button>\n</div>\n\n<iframe \n  src=\"http://localhost:1880/worldmap?layer=${SelectedNode}\" \n  width=\"100%\" \n  height=\"96%\" \n  style=\"border: none; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);\">\n</iframe>\n",
+                "mode": "html"
+              },
+              "fieldConfig": {
+                "defaults": {},
+                "overrides": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "layout": {
+      "kind": "GridLayout",
+      "spec": {
+        "items": [
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 0,
+              "y": 0,
+              "width": 10,
+              "height": 8,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-1"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 10,
+              "y": 0,
+              "width": 14,
+              "height": 19,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-4"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 0,
+              "y": 8,
+              "width": 10,
+              "height": 6,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-2"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "links": [],
+    "liveNow": false,
+    "preload": false,
+    "tags": [],
+    "timeSettings": {
+      "timezone": "browser",
+      "from": "now-6h",
+      "to": "now",
+      "autoRefresh": "",
+      "autoRefreshIntervals": [
+        "5s",
+        "10s",
+        "30s",
+        "1m",
+        "5m",
+        "15m",
+        "30m",
+        "1h",
+        "2h",
+        "1d"
+      ],
+      "hideTimepicker": false,
+      "fiscalYearStartMonth": 0
+    },
+    "title": "NodeInfo",
+    "variables": [
+      {
+        "kind": "QueryVariable",
+        "spec": {
+          "name": "SelectedNode",
+          "current": {
+            "text": [
+              "!695d345e"
+            ],
+            "value": [
+              "!695d345e"
+            ]
+          },
+          "label": "Nodo seleccionado",
+          "hide": "dontHide",
+          "refresh": "onTimeRangeChanged",
+          "skipUrlSync": false,
+          "query": {
+            "kind": "DataQuery",
+            "group": "influxdb",
+            "version": "v0",
+            "datasource": {
+              "name": "efspjk0o7fri8d"
+            },
+            "spec": {
+              "query": "import \"influxdata/influxdb/schema\"\r\nschema.tagValues(bucket: \"MonitorAssistMessages\", tag: \"fromNode\")"
+            }
+          },
+          "regex": "",
+          "regexApplyTo": "value",
+          "sort": "disabled",
+          "definition": "import \"influxdata/influxdb/schema\"\r\nschema.tagValues(bucket: \"MonitorAssistMessages\", tag: \"fromNode\")",
+          "options": [],
+          "multi": false,
+          "includeAll": false,
+          "allowCustomValue": false
+        }
+      }
+    ],
+    "preferences": {
+      "layout": {
+        "kind": "GridLayout",
+        "spec": {
+          "items": []
+        }
+      }
+    }
+  }
+}

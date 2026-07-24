@@ -1,32 +1,34 @@
 services:
-  localstack:
-    image: localstack/localstack-pro:latest
-    container_name: monitorassist-bbdd-mqtt
+  mosquitto:
+    image: eclipse-mosquitto:latest
+    container_name: monitorassist-mosquitto
     ports:
-      - "4566:4566"           # Puerto principal de la API de LocalStack
-      - "4510-4559:4510-4559" # Puertos adicionales
-    environment:
-      - LOCALSTACK_AUTH_TOKEN=ls-LiheWace-TORI-8753-qare-4230QeMo0e28
-      - SERVICES=iot,dynamodb           # Emulamos IoT Core y DynamoDB
-      - DEBUG=1
-      - DOCKER_HOST=unix:///var/run/docker.sock
+      - "1883:1883"
+      - "9001:9001"
     volumes:
-      - "${LOCALSTACK_VOLUME_DIR:-./volume}:/var/lib/localstack"
-      - "/var/run/docker.sock:/var/run/docker.sock"
-      # Montamos nuestro script de inicialización para que LocalStack lo ejecute al arrancar
-      - "./init-aws.sh:/etc/localstack/init/ready.d/init-aws.sh"
-     
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto-data:/mosquitto/data
+      - mosquitto-log:/mosquitto/log
+
+  influxdb:
+    image: influxdb:2.7
+    container_name: monitorassist-influxdb
+    ports:
+      - "8086:8086"
+    volumes:
+      - influxdb-data:/var/lib/influxdb2
+
   node-red:
     image: nodered/node-red:latest
     container_name: monitorassist-nodered
     ports:
       - "1880:1880"
-      - "1883:1883" # Puerto MQTT
     volumes:
       - ./node-red-data:/data
       - ./protos/meshtastic.json:/data/meshtastic.json:ro
     depends_on:
-      - localstack
+      - mosquitto
+      - influxdb
 
   grafana:
     image: grafana/grafana:latest
@@ -34,10 +36,16 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - GF_SECURITY_ADMIN_PASSWORD=admin # Usuario 'admin', Contraseña 'admin'
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_PANELS_DISABLE_SANITIZE_HTML=true
     volumes:
       - grafana-data:/var/lib/grafana
+    depends_on:
+      - influxdb
 
 volumes:
   node-red-data:
   grafana-data:
+  mosquitto-data:
+  mosquitto-log:
+  influxdb-data:
